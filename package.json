@@ -1,0 +1,24 @@
+{
+  "name": "uet-frontline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "UET FRONTLINE — One Campus. One Battlefield. Browser-based LAN multiplayer FPS set at UET Taxila.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:client": "npm --workspace=@uet-frontline/client run dev",
+    "build:shared": "npm --workspace=@uet-frontline/shared run build",
+    "build:client": "npm --workspace=@uet-frontline/client run build",
+    "build:server": "npm --workspace=@uet-frontline/server run build",
+    "build": "npm run build:shared && npm run build:client && npm run build:server",
+    "host": "npm run build && npm --workspace=@uet-frontline/server run start",
+    "typecheck": "npm --workspace=@uet-frontline/shared run typecheck && npm --workspace=@uet-frontline/client run typecheck && npm --workspace=@uet-frontline/server run typecheck",
+    "test": "node --experimental-strip-types --test tests/**/*.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

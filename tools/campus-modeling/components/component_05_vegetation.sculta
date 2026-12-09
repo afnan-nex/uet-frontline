@@ -1,0 +1,10 @@
+units("meters")
+
+# component_05_vegetation: Instanced low-poly trees and garden shrubs
+_trunk = cyl(0.32, 2.8, segs=8) | align("z", "min", 0) | mat("bark", color=(0.38, 0.24, 0.14), roughness=0.9)
+_canopy = sphere(2.1, segs=10) | align("z", "min", 2.2) | mat("foliage", color=(0.18, 0.45, 0.18), roughness=0.85)
+_tree = add(_trunk, _canopy)
+
+trees_west_road = inst(_tree, at=[(-52, -50, 0), (-52, -20, 0), (-52, 10, 0), (-52, 40, 0), (-52, 70, 0)], group="vegetation/trees", name="tree_w")
+trees_east_road = inst(_tree, at=[(50, -50, 0), (50, -20, 0), (50, 10, 0), (50, 40, 0), (50, 70, 0)], group="vegetation/trees", name="tree_e")
+trees_quad = inst(_tree, at=[(-24, 24, 0), (-24, 44, 0), (24, 24, 0), (24, 44, 0)], group="vegetation/trees", name="tree_q")

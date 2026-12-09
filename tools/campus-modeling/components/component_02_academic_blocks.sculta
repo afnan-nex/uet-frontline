@@ -1,0 +1,26 @@
+units("meters")
+
+# component_02_academic_blocks: UET Taxila OSM-aligned academic buildings (1:1 meters)
+
+# 1. Main Combined Academic Block (OSM 1115021775): center (-5.9, -36.1), 87.8m x 46.4m x 12.0m
+_win_ns = box(2.4, 2.0, 2.0) | align("z", "min", 0)
+_door_main = box(4.5, 2.0, 3.6) | align("z", "min", 0)
+main_academic_block = box(87.8, 46.4, 12.0) | align("z", "min", 0) | cut(_door_main) | cut(_win_ns, at=[(i * 8.0 - 32.0, 23.2, 2.0) for i in range(9)]) | cut(_win_ns, at=[(i * 8.0 - 32.0, 23.2, 7.0) for i in range(9)]) | cut(_win_ns, at=[(i * 8.0 - 32.0, -23.2, 2.0) for i in range(9)]) | cut(_win_ns, at=[(i * 8.0 - 32.0, -23.2, 7.0) for i in range(9)]) | move(-5.9, -36.1, 0) | mat("academic_brick", color=(0.64, 0.34, 0.25), roughness=0.78) | group("buildings/main_academic")
+main_academic_roof = box(88.4, 47.0, 0.6) | align("z", "min", 12.0) | move(-5.9, -36.1, 0) | mat("roof_concrete", color=(0.40, 0.41, 0.43), roughness=0.85) | group("buildings/main_academic")
+
+# 2. East Engineering / Computer Engg Block (OSM 1115021777): center (89.3, -21.4), 43.8m x 69.4m x 11.0m
+_win_ew = box(2.0, 2.4, 2.0) | align("z", "min", 0)
+east_engg_block = box(43.8, 69.4, 11.0) | align("z", "min", 0) | cut(_win_ew, at=[(-21.9, i * 8.0 - 24.0, 2.0) for i in range(7)]) | cut(_win_ew, at=[(-21.9, i * 8.0 - 24.0, 6.5) for i in range(7)]) | move(89.3, -21.4, 0) | mat("academic_plaster", color=(0.86, 0.82, 0.75), roughness=0.75) | group("buildings/east_engg")
+east_engg_roof = box(44.4, 70.0, 0.6) | align("z", "min", 11.0) | move(89.3, -21.4, 0) | mat("roof_concrete", color=(0.40, 0.41, 0.43), roughness=0.85) | group("buildings/east_engg")
+
+# 3. West Academic Block (OSM 1115021776): center (-109.4, -37.3), 27.4m x 43.1m x 10.0m
+west_block = box(27.4, 43.1, 10.0) | align("z", "min", 0) | cut(_win_ew, at=[(13.7, i * 7.0 - 14.0, 2.0) for i in range(5)]) | cut(_win_ew, at=[(13.7, i * 7.0 - 14.0, 6.0) for i in range(5)]) | move(-109.4, -37.3, 0) | mat("academic_brick", color=(0.64, 0.34, 0.25), roughness=0.78) | group("buildings/west_block")
+west_block_roof = box(28.0, 43.7, 0.5) | align("z", "min", 10.0) | move(-109.4, -37.3, 0) | mat("roof_concrete", color=(0.40, 0.41, 0.43), roughness=0.85) | group("buildings/west_block")
+
+# 4. North-West Block (OSM 1115021774): center (-81.7, 96.1), 19.7m x 33.4m x 10.0m
+nw_block = box(19.7, 33.4, 10.0) | align("z", "min", 0) | cut(_win_ew, at=[(9.85, i * 6.5 - 13.0, 2.0) for i in range(5)]) | move(-81.7, 96.1, 0) | mat("academic_plaster", color=(0.86, 0.82, 0.75), roughness=0.75) | group("buildings/nw_block")
+nw_block_roof = box(20.3, 34.0, 0.5) | align("z", "min", 10.0) | move(-81.7, 96.1, 0) | mat("roof_concrete", color=(0.40, 0.41, 0.43), roughness=0.85) | group("buildings/nw_block")
+
+# 5. South-East Block (OSM 1115021778): center (96.0, -104.0), 57.1m x 36.7m x 12.0m (clamped inside 260m perimeter)
+se_block = box(57.1, 36.7, 12.0) | align("z", "min", 0) | cut(_win_ns, at=[(i * 8.0 - 20.0, 18.35, 2.5) for i in range(6)]) | move(96.0, -104.0, 0) | mat("academic_brick", color=(0.64, 0.34, 0.25), roughness=0.78) | group("buildings/se_block")
+se_block_roof = box(57.7, 37.3, 0.6) | align("z", "min", 12.0) | move(96.0, -104.0, 0) | mat("roof_concrete", color=(0.40, 0.41, 0.43), roughness=0.85) | group("buildings/se_block")

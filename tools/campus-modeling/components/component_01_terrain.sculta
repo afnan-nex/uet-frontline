@@ -1,0 +1,6 @@
+units("meters")
+
+# component_01_terrain: 260m x 260m UET Taxila campus ground plane and central lawn grounds
+ground_base = box(260, 260, 0.5) | align("z", "max", 0) | mat("earth_ground", color=(0.30, 0.33, 0.28), roughness=0.92) | group("terrain")
+lawn_quad_nw = box(42, 42, 0.08) | align("z", "min", 0) | move(-24, 34, 0) | mat("grass", color=(0.20, 0.44, 0.20), roughness=0.9) | group("terrain/lawns")
+lawn_quad_ne = box(42, 42, 0.08) | align("z", "min", 0) | move(24, 34, 0) | mat("grass", color=(0.20, 0.44, 0.20), roughness=0.9) | group("terrain/lawns")

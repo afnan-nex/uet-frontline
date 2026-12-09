@@ -1,0 +1,9 @@
+units("meters")
+
+# component_03_road_network: UET Taxila internal roads, Gate 1 entrance road, and parking bays
+road_south_spine = box(256, 6.0, 0.06) | align("z", "min", 0) | move(0, -76, 0) | mat("asphalt", color=(0.18, 0.19, 0.21), roughness=0.9) | group("roads")
+road_west_spine = box(6.0, 198, 0.06) | align("z", "min", 0) | move(-58, 26, 0) | mat("asphalt", color=(0.18, 0.19, 0.21), roughness=0.9) | group("roads")
+road_east_spine = box(6.0, 198, 0.06) | align("z", "min", 0) | move(56, 26, 0) | mat("asphalt", color=(0.18, 0.19, 0.21), roughness=0.9) | group("roads")
+road_gate_entry = box(8.0, 50, 0.06) | align("z", "min", 0) | move(0, -104, 0) | mat("asphalt", color=(0.18, 0.19, 0.21), roughness=0.9) | group("roads")
+parking_main = box(28, 14, 0.06) | align("z", "min", 0) | move(-20, -90, 0) | mat("parking_pad", color=(0.24, 0.25, 0.28), roughness=0.88) | group("roads/parking")
+parking_east = box(14, 24, 0.06) | align("z", "min", 0) | move(46, 30, 0) | mat("parking_pad", color=(0.24, 0.25, 0.28), roughness=0.88) | group("roads/parking")

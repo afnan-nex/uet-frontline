@@ -1,0 +1,16 @@
+units("meters")
+
+# component_04_boundaries: 260m x 260m perimeter walls and Gate No. 1 main entrance
+wall_north = box(260, 0.8, 3.5) | align("z", "min", 0) | move(0, 129.6, 0) | mat("wall_plaster", color=(0.76, 0.72, 0.65), roughness=0.85) | group("boundaries")
+wall_east = box(0.8, 258.4, 3.5) | align("z", "min", 0) | move(129.6, 0, 0) | mat("wall_plaster", color=(0.76, 0.72, 0.65), roughness=0.85) | group("boundaries")
+wall_west = box(0.8, 258.4, 3.5) | align("z", "min", 0) | move(-129.6, 0, 0) | mat("wall_plaster", color=(0.76, 0.72, 0.65), roughness=0.85) | group("boundaries")
+
+# South wall split for Gate No. 1 (pillars at +/-8.0, width 2.4 -> inner edge 6.8, outer edge 9.2)
+wall_south_w = box(120.8, 0.8, 3.5) | align("z", "min", 0) | move(-69.6, -129.6, 0) | mat("wall_plaster", color=(0.76, 0.72, 0.65), roughness=0.85) | group("boundaries")
+wall_south_e = box(120.8, 0.8, 3.5) | align("z", "min", 0) | move(69.6, -129.6, 0) | mat("wall_plaster", color=(0.76, 0.72, 0.65), roughness=0.85) | group("boundaries")
+
+# Gate No. 1 pillars & overhead arch
+gate_pillar_w = box(2.4, 2.4, 6.0) | align("z", "min", 0) | move(-8.0, -129.6, 0) | mat("gate_brick", color=(0.64, 0.30, 0.22), roughness=0.78) | group("boundaries/gate1")
+gate_pillar_e = box(2.4, 2.4, 6.0) | align("z", "min", 0) | move(8.0, -129.6, 0) | mat("gate_brick", color=(0.64, 0.30, 0.22), roughness=0.78) | group("boundaries/gate1")
+gate_arch = box(18.4, 2.6, 1.8) | align("z", "min", 6.0) | move(0, -129.6, 0) | mat("gate_brick", color=(0.64, 0.30, 0.22), roughness=0.78) | group("boundaries/gate1")
+guard_house = box(4.5, 4.0, 3.2) | align("z", "min", 0) | move(-12.5, -125.0, 0) | mat("wall_plaster", color=(0.86, 0.84, 0.78), roughness=0.75) | group("boundaries/gate1")
