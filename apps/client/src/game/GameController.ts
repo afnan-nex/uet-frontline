@@ -1,4 +1,4 @@
-import { Engine, FreeCamera, Scene, Vector3 } from '@babylonjs/core';
+import { Clock, PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import {
   GAME_CONSTANTS,
   UET_TAXILA_ARENA,
@@ -12,6 +12,7 @@ import {
 } from '@uet-frontline/shared';
 import { SoundManager } from '../audio/SoundManager.js';
 import { buildArenaVisuals } from '../engine/ArenaBuilder.js';
+import { gameToThree } from '../engine/coords.js';
 import { RemotePlayersManager } from '../engine/RemotePlayersManager.js';
 import { TargetManager } from '../engine/TargetManager.js';
 import { WeaponViewModel } from '../engine/WeaponViewModel.js';
@@ -24,9 +25,10 @@ import { HudManager } from '../ui/HudManager.js';
 type GameMode = 'menu' | 'solo' | 'multiplayer_lobby' | 'multiplayer_playing';
 
 export class GameController {
-  private readonly engine: Engine;
+  private readonly renderer: WebGLRenderer;
   private readonly scene: Scene;
-  private readonly camera: FreeCamera;
+  private readonly camera: PerspectiveCamera;
+  private readonly clock = new Clock();
   private readonly input: DesktopInput;
   private readonly touchInput: MobileTouchInput;
   private readonly settingsMgr: SettingsManager;
@@ -37,7 +39,8 @@ export class GameController {
   private readonly network: NetworkClient;
   private readonly hud: HudManager;
 
-  private baseFov = 1.15;
+  private baseFov = 66;
+  private fps = 60;
   private footstepTimer = 0;
   private readonly arena = UET_TAXILA_ARENA;
   private mode: GameMode = 'menu';
@@ -69,14 +72,14 @@ export class GameController {
   private soloReloadTimer = 0;
 
   constructor(canvas: HTMLCanvasElement, uiRoot: HTMLElement) {
-    this.engine = new Engine(canvas, true, { preserveDrawingBuffer: false, stencil: false });
-    this.scene = new Scene(this.engine);
+    this.renderer = new WebGLRenderer({ canvas, antialias: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.scene = new Scene();
 
-    this.camera = new FreeCamera('fps_cam', new Vector3(0, 2, -30), this.scene);
-    this.camera.fov = this.baseFov;
-    this.camera.minZ = 0.08;
-    this.camera.maxZ = 300;
-    this.camera.inputs.clear();
+    this.camera = new PerspectiveCamera(this.baseFov, window.innerWidth / window.innerHeight, 0.08, 300);
+    this.camera.rotation.order = 'YXZ';
+    this.scene.add(this.camera);
 
     void buildArenaVisuals(this.scene, this.arena);
     this.viewModel = new WeaponViewModel(this.scene, this.camera);
@@ -123,13 +126,18 @@ export class GameController {
 
     this.applySettings(this.settingsMgr.get());
     this.hud.showView('menu');
-    window.addEventListener('resize', () => this.engine.resize());
-    this.engine.runRenderLoop(() => this.tick());
+    window.addEventListener('resize', () => {
+      this.renderer.setSize(window.innerWidth, window.innerHeight);
+      this.camera.aspect = window.innerWidth / window.innerHeight;
+      this.camera.updateProjectionMatrix();
+    });
+    this.renderer.setAnimationLoop(() => this.tick());
   }
 
   private applySettings(s: GameSettings): void {
-    this.baseFov = (s.fovDeg * Math.PI) / 180;
+    this.baseFov = s.fovDeg;
     this.camera.fov = this.baseFov;
+    this.camera.updateProjectionMatrix();
     this.input.setSensitivity(s.sensitivity);
     this.sound.setVolume(s.audioVolume);
     this.touchInput.applySettings(
@@ -141,7 +149,7 @@ export class GameController {
 
     const scale =
       s.graphicsPreset === 'low' ? 1.6 : s.graphicsPreset === 'medium' ? 1.2 : 1.0;
-    this.engine.setHardwareScalingLevel(scale);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) / scale);
   }
 
   private startSolo(): void {
@@ -168,10 +176,7 @@ export class GameController {
       await this.network.connect(serverUrl, name, {
         onStateChange: (snap) => this.handleServerState(snap),
         onPlayerFired: (data) => {
-          this.viewModel.spawnTracerFromTo(
-            new Vector3(data.origin.x, data.origin.y + 0.1, data.origin.z),
-            new Vector3(data.endPoint.x, data.endPoint.y, data.endPoint.z)
-          );
+          this.viewModel.spawnTracerFromTo(data.origin, data.endPoint);
         },
         onPlayerHit: (data) => {
           if (data.attackerId === this.network.sessionId) {
@@ -268,7 +273,8 @@ export class GameController {
   }
 
   private tick(): void {
-    const dt = Math.min(0.05, this.engine.getDeltaTime() * 0.001);
+    const dt = Math.min(0.05, this.clock.getDelta());
+    if (dt > 0) this.fps = this.fps * 0.9 + (1 / dt) * 0.1;
     const desktopSnap = this.input.consumeSnapshot();
     const touchSnap = this.touchInput.consumeSnapshot();
     const snap = touchSnap.active
@@ -295,12 +301,13 @@ export class GameController {
       }
     }
 
-    this.camera.position.set(
+    const [camX, camY, camZ] = gameToThree(
       this.playerState.position.x,
       this.playerState.position.y + GAME_CONSTANTS.PLAYER_EYE_HEIGHT,
       this.playerState.position.z
     );
-    this.camera.rotation.set(-snap.pitch, snap.yaw, 0);
+    this.camera.position.set(camX, camY, camZ);
+    this.camera.rotation.set(snap.pitch, -snap.yaw, 0);
 
     const localNetPlayer = this.latestSnapshot?.players.get(this.network.sessionId);
     const isReloading = this.mode === 'solo' ? this.soloReloadTimer > 0 : Boolean(localNetPlayer?.reloading);
@@ -321,7 +328,7 @@ export class GameController {
         localNetPlayer.reloading,
         localNetPlayer.alive,
         localNetPlayer.kills,
-        this.engine.getFps(),
+        this.fps,
         this.latestSnapshot?.matchTimeRemainingSec ?? 0,
         'LAN FFA'
       );
@@ -336,13 +343,13 @@ export class GameController {
         this.soloReloadTimer > 0,
         true,
         this.soloKills,
-        this.engine.getFps(),
+        this.fps,
         300,
         'Solo Practice'
       );
     }
 
-    this.scene.render();
+    this.renderer.render(this.scene, this.camera);
   }
 
   private tickMultiplayer(dt: number, snap: ReturnType<DesktopInput['consumeSnapshot']>): void {
@@ -386,7 +393,7 @@ export class GameController {
           z: this.playerState.position.z,
         };
         const worldHit = raycastAabbs(origin, dir, cfg.range, this.arena.colliders);
-        this.viewModel.triggerShoot(new Vector3(worldHit.point.x, worldHit.point.y, worldHit.point.z));
+        this.viewModel.triggerShoot(worldHit.point);
         this.sound.playShoot(this.activeWeapon);
         this.input.addRecoil(
           cfg.recoilPitchRad * (snap.adsHeld ? 0.65 : 1.0),
@@ -406,6 +413,7 @@ export class GameController {
         ? this.baseFov * cfg.adsFovMultiplier
         : this.baseFov;
       this.camera.fov += (targetFov - this.camera.fov) * Math.min(1, dt * 14);
+      this.camera.updateProjectionMatrix();
 
       // Client-side prediction + 30 Hz input transmission
       const inputCmd: PlayerInputState = {
@@ -483,9 +491,7 @@ export class GameController {
         };
         const worldHit = raycastAabbs(origin, dir, cfg.range, this.arena.colliders);
         const targetHit = this.targets.testRayHit(origin, dir, worldHit.distance, cfg.damage, cfg.headshotMultiplier);
-        const endPoint = targetHit.hit
-          ? targetHit.point
-          : new Vector3(worldHit.point.x, worldHit.point.y, worldHit.point.z);
+        const endPoint = targetHit.hit ? targetHit.point : worldHit.point;
         this.viewModel.triggerShoot(endPoint);
         this.sound.playShoot(this.activeWeapon);
         if (targetHit.hit) {
@@ -522,5 +528,6 @@ export class GameController {
       ? this.baseFov * cfg.adsFovMultiplier
       : this.baseFov;
     this.camera.fov += (targetFov - this.camera.fov) * Math.min(1, dt * 14);
+    this.camera.updateProjectionMatrix();
   }
 }

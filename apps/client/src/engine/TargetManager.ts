@@ -1,18 +1,18 @@
 import {
-  Color3,
+  BoxGeometry,
+  Color,
   Mesh,
-  MeshBuilder,
+  MeshStandardMaterial,
   Scene,
-  StandardMaterial,
-  Vector3,
-} from '@babylonjs/core';
+} from 'three';
 import type { Vec3 } from '@uet-frontline/shared';
+import { gameToThree } from './coords.js';
 
 export interface TargetDummy {
   id: string;
   body: Mesh;
   head: Mesh;
-  basePos: Vector3;
+  basePos: Vec3;
   strafeAmplitude: number;
   strafeSpeed: number;
   phase: number;
@@ -23,20 +23,17 @@ export interface TargetDummy {
 
 export class TargetManager {
   private readonly targets: TargetDummy[] = [];
-  private readonly bodyMat: StandardMaterial;
-  private readonly headMat: StandardMaterial;
-  private readonly hitMat: StandardMaterial;
+  private readonly bodyMat: MeshStandardMaterial;
+  private readonly headMat: MeshStandardMaterial;
+  private readonly hitMat: MeshStandardMaterial;
 
   constructor(scene: Scene) {
-    this.bodyMat = new StandardMaterial('mat_target_body', scene);
-    this.bodyMat.diffuseColor = new Color3(0.2, 0.55, 0.85);
-
-    this.headMat = new StandardMaterial('mat_target_head', scene);
-    this.headMat.diffuseColor = new Color3(0.95, 0.72, 0.25);
-
-    this.hitMat = new StandardMaterial('mat_target_hit', scene);
-    this.hitMat.diffuseColor = new Color3(0.95, 0.25, 0.25);
-    this.hitMat.emissiveColor = new Color3(0.4, 0.05, 0.05);
+    this.bodyMat = new MeshStandardMaterial({ color: new Color(0.2, 0.55, 0.85), roughness: 0.8 });
+    this.headMat = new MeshStandardMaterial({ color: new Color(0.95, 0.72, 0.25), roughness: 0.6 });
+    this.hitMat = new MeshStandardMaterial({
+      color: new Color(0.95, 0.25, 0.25),
+      emissive: new Color(0.4, 0.05, 0.05),
+    });
 
     this.spawnInitialTargets(scene);
   }
@@ -52,28 +49,24 @@ export class TargetManager {
 
     for (let i = 0; i < configs.length; i++) {
       const cfg = configs[i];
-      const body = MeshBuilder.CreateBox(
-        `${cfg.id}_body`,
-        { width: 0.7, height: 1.35, depth: 0.45 },
-        scene
-      );
-      body.position.set(cfg.x, cfg.y + 0.675, cfg.z);
-      body.material = this.bodyMat;
+      const bodyCenterY = cfg.y + 0.675;
 
-      const head = MeshBuilder.CreateBox(
-        `${cfg.id}_head`,
-        { width: 0.38, height: 0.38, depth: 0.38 },
-        scene
-      );
-      head.parent = body;
+      const body = new Mesh(new BoxGeometry(0.7, 1.35, 0.45), this.bodyMat);
+      body.name = `${cfg.id}_body`;
+      const [bx, by, bz] = gameToThree(cfg.x, bodyCenterY, cfg.z);
+      body.position.set(bx, by, bz);
+      scene.add(body);
+
+      const head = new Mesh(new BoxGeometry(0.38, 0.38, 0.38), this.headMat);
+      head.name = `${cfg.id}_head`;
       head.position.set(0, 0.88, 0);
-      head.material = this.headMat;
+      body.add(head);
 
       this.targets.push({
         id: cfg.id,
         body,
         head,
-        basePos: new Vector3(cfg.x, cfg.y + 0.675, cfg.z),
+        basePos: { x: cfg.x, y: bodyCenterY, z: cfg.z },
         strafeAmplitude: cfg.amp,
         strafeSpeed: cfg.speed,
         phase: i * 1.1,
@@ -91,7 +84,7 @@ export class TargetManager {
         target.respawnTimer -= dt;
         if (target.respawnTimer <= 0) {
           target.hp = target.maxHp;
-          target.body.setEnabled(true);
+          target.body.visible = true;
           target.body.material = this.bodyMat;
         }
         continue;
@@ -109,7 +102,7 @@ export class TargetManager {
     maxDist: number,
     baseDamage: number,
     headshotMult: number
-  ): { hit: boolean; distance: number; point: Vector3; headshot: boolean; killed: boolean } {
+  ): { hit: boolean; distance: number; point: Vec3; headshot: boolean; killed: boolean } {
     let bestDist = maxDist;
     let bestTarget: TargetDummy | null = null;
     let isHeadshot = false;
@@ -117,8 +110,14 @@ export class TargetManager {
     for (const target of this.targets) {
       if (target.hp <= 0) continue;
 
+      const bodyCenter: Vec3 = {
+        x: target.body.position.x,
+        y: target.basePos.y,
+        z: target.basePos.z,
+      };
+      const headCenter: Vec3 = { x: bodyCenter.x, y: bodyCenter.y + 0.88, z: bodyCenter.z };
+
       // Head box check
-      const headCenter = target.head.getAbsolutePosition();
       const headT = this.intersectBox(origin, dir, headCenter, 0.22, 0.22, 0.22, bestDist);
       if (headT !== null && headT < bestDist) {
         bestDist = headT;
@@ -127,7 +126,6 @@ export class TargetManager {
       }
 
       // Body box check
-      const bodyCenter = target.body.position;
       const bodyT = this.intersectBox(origin, dir, bodyCenter, 0.36, 0.68, 0.24, bestDist);
       if (bodyT !== null && bodyT < bestDist) {
         bestDist = bodyT;
@@ -140,11 +138,11 @@ export class TargetManager {
       return {
         hit: false,
         distance: maxDist,
-        point: new Vector3(
-          origin.x + dir.x * maxDist,
-          origin.y + dir.y * maxDist,
-          origin.z + dir.z * maxDist
-        ),
+        point: {
+          x: origin.x + dir.x * maxDist,
+          y: origin.y + dir.y * maxDist,
+          z: origin.z + dir.z * maxDist,
+        },
         headshot: false,
         killed: false,
       };
@@ -162,18 +160,18 @@ export class TargetManager {
     let killed = false;
     if (bestTarget.hp <= 0) {
       killed = true;
-      bestTarget.body.setEnabled(false);
+      bestTarget.body.visible = false;
       bestTarget.respawnTimer = 2.5;
     }
 
     return {
       hit: true,
       distance: bestDist,
-      point: new Vector3(
-        origin.x + dir.x * bestDist,
-        origin.y + dir.y * bestDist,
-        origin.z + dir.z * bestDist
-      ),
+      point: {
+        x: origin.x + dir.x * bestDist,
+        y: origin.y + dir.y * bestDist,
+        z: origin.z + dir.z * bestDist,
+      },
       headshot: isHeadshot,
       killed,
     };
@@ -182,7 +180,7 @@ export class TargetManager {
   private intersectBox(
     o: Vec3,
     d: Vec3,
-    c: Vector3,
+    c: Vec3,
     hx: number,
     hy: number,
     hz: number,

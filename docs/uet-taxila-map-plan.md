@@ -21,5 +21,5 @@
 
 ## 3. Asset & Collision Pipeline
 - **Modeling**: Modular `Sculta-Pipe` scripts in `tools/campus-modeling/` compiled via `npx sculta-3d eval --scene --strict --out ...glb`.
-- **Rendering**: Exported `.glb` loaded into Babylon.js (`apps/client/public/models/uet_campus.glb`), with frozen world matrices for static performance.
-- **Collision**: Exact matching AABB colliders in `packages/shared/src/arena.ts` (`UET_TAXILA_ARENA`) so Node.js server raycasts/physics and Babylon.js client prediction stay 100% synchronized.
+- **Rendering**: Exported `.glb` loaded into three.js (`apps/client/public/models/uet_campus.glb`), with frozen world matrices for static performance.
+- **Collision**: Exact matching AABB colliders in `packages/shared/src/arena.ts` (`UET_TAXILA_ARENA`) so Node.js server raycasts/physics and three.js client prediction stay 100% synchronized.

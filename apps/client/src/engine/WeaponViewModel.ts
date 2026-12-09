@@ -1,19 +1,25 @@
 import {
+  BoxGeometry,
   Camera,
-  Color3,
+  Color,
+  Group,
+  Line,
+  LineBasicMaterial,
   Mesh,
-  MeshBuilder,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
   Scene,
-  StandardMaterial,
-  TransformNode,
+  SphereGeometry,
   Vector3,
-} from '@babylonjs/core';
-import type { WeaponId } from '@uet-frontline/shared';
+  BufferGeometry,
+} from 'three';
+import type { Vec3, WeaponId } from '@uet-frontline/shared';
+import { gameVecToThree } from './coords.js';
 
 export class WeaponViewModel {
-  private readonly root: TransformNode;
-  private readonly arNode: TransformNode;
-  private readonly pistolNode: TransformNode;
+  private readonly root: Group;
+  private readonly arNode: Group;
+  private readonly pistolNode: Group;
   private readonly muzzleFlash: Mesh;
   private readonly scene: Scene;
 
@@ -23,115 +29,118 @@ export class WeaponViewModel {
   private adsBlend = 0;
   private reloadTilt = 0;
 
-  private readonly hipPos = new Vector3(0.24, -0.22, 0.48);
-  private readonly adsPos = new Vector3(0.0, -0.155, 0.36);
+  private readonly hipPos = new Vector3(0.24, -0.22, -0.48);
+  private readonly adsPos = new Vector3(0.0, -0.155, -0.36);
 
   constructor(scene: Scene, camera: Camera) {
     this.scene = scene;
-    this.root = new TransformNode('weapon_root', scene);
-    this.root.parent = camera;
-    this.root.position.copyFrom(this.hipPos);
+    this.root = new Group();
+    this.root.name = 'weapon_root';
+    camera.add(this.root);
+    this.root.position.copy(this.hipPos);
 
-    this.arNode = this.buildAssaultRifle(scene);
-    this.pistolNode = this.buildPistol(scene);
-    this.pistolNode.setEnabled(false);
+    this.arNode = this.buildAssaultRifle();
+    this.pistolNode = this.buildPistol();
+    this.pistolNode.visible = false;
 
-    const flashMat = new StandardMaterial('mat_muzzle_flash', scene);
-    flashMat.emissiveColor = new Color3(1.0, 0.78, 0.25);
-    flashMat.disableLighting = true;
-    this.muzzleFlash = MeshBuilder.CreateSphere('muzzle_flash', { diameter: 0.08, segments: 6 }, scene);
-    this.muzzleFlash.parent = this.root;
-    this.muzzleFlash.position.set(0, 0.03, 0.42);
-    this.muzzleFlash.material = flashMat;
-    this.muzzleFlash.isVisible = false;
+    this.muzzleFlash = new Mesh(
+      new SphereGeometry(0.04, 6, 6),
+      new MeshBasicMaterial({ color: new Color(1.0, 0.78, 0.25) })
+    );
+    this.muzzleFlash.name = 'muzzle_flash';
+    this.root.add(this.muzzleFlash);
+    this.muzzleFlash.position.set(0, 0.03, -0.42);
+    this.muzzleFlash.visible = false;
   }
 
-  private buildAssaultRifle(scene: Scene): TransformNode {
-    const node = new TransformNode('vm_ar', scene);
-    node.parent = this.root;
+  private box(
+    parent: Group,
+    material: MeshStandardMaterial,
+    w: number,
+    h: number,
+    d: number,
+    x = 0,
+    y = 0,
+    z = 0
+  ): Mesh {
+    const mesh = new Mesh(new BoxGeometry(w, h, d), material);
+    mesh.position.set(x, y, z);
+    parent.add(mesh);
+    return mesh;
+  }
 
-    const metal = new StandardMaterial('mat_vm_metal', scene);
-    metal.diffuseColor = new Color3(0.16, 0.18, 0.21);
-    const wood = new StandardMaterial('mat_vm_wood', scene);
-    wood.diffuseColor = new Color3(0.45, 0.25, 0.14);
+  private buildAssaultRifle(): Group {
+    const node = new Group();
+    node.name = 'vm_ar';
+    this.root.add(node);
 
-    const receiver = MeshBuilder.CreateBox('ar_rec', { width: 0.06, height: 0.08, depth: 0.36 }, scene);
-    receiver.parent = node;
-    receiver.material = metal;
+    const metal = new MeshStandardMaterial({ color: new Color(0.16, 0.18, 0.21), roughness: 0.6 });
+    const wood = new MeshStandardMaterial({ color: new Color(0.45, 0.25, 0.14), roughness: 0.8 });
 
-    const barrel = MeshBuilder.CreateBox('ar_barrel', { width: 0.025, height: 0.025, depth: 0.32 }, scene);
-    barrel.parent = node;
-    barrel.position.set(0, 0.02, 0.32);
-    barrel.material = metal;
-
-    const handguard = MeshBuilder.CreateBox('ar_guard', { width: 0.05, height: 0.055, depth: 0.18 }, scene);
-    handguard.parent = node;
-    handguard.position.set(0, 0.005, 0.2);
-    handguard.material = wood;
-
-    const mag = MeshBuilder.CreateBox('ar_mag', { width: 0.04, height: 0.14, depth: 0.06 }, scene);
-    mag.parent = node;
-    mag.position.set(0, -0.09, 0.06);
-    mag.rotation.x = 0.22;
-    mag.material = metal;
+    this.box(node, metal, 0.06, 0.08, 0.36);
+    this.box(node, metal, 0.025, 0.025, 0.32, 0, 0.02, -0.32);
+    this.box(node, wood, 0.05, 0.055, 0.18, 0, 0.005, -0.2);
+    const mag = this.box(node, metal, 0.04, 0.14, 0.06, 0, -0.09, -0.06);
+    mag.rotation.x = -0.22;
 
     return node;
   }
 
-  private buildPistol(scene: Scene): TransformNode {
-    const node = new TransformNode('vm_pistol', scene);
-    node.parent = this.root;
+  private buildPistol(): Group {
+    const node = new Group();
+    node.name = 'vm_pistol';
+    this.root.add(node);
 
-    const slideMat = new StandardMaterial('mat_pistol_slide', scene);
-    slideMat.diffuseColor = new Color3(0.22, 0.24, 0.28);
-    const gripMat = new StandardMaterial('mat_pistol_grip', scene);
-    gripMat.diffuseColor = new Color3(0.1, 0.1, 0.12);
+    const slideMat = new MeshStandardMaterial({ color: new Color(0.22, 0.24, 0.28), roughness: 0.5 });
+    const gripMat = new MeshStandardMaterial({ color: new Color(0.1, 0.1, 0.12), roughness: 0.9 });
 
-    const slide = MeshBuilder.CreateBox('pistol_slide', { width: 0.04, height: 0.05, depth: 0.22 }, scene);
-    slide.parent = node;
-    slide.material = slideMat;
-
-    const grip = MeshBuilder.CreateBox('pistol_grip', { width: 0.036, height: 0.11, depth: 0.05 }, scene);
-    grip.parent = node;
-    grip.position.set(0, -0.065, -0.06);
-    grip.rotation.x = -0.2;
-    grip.material = gripMat;
+    this.box(node, slideMat, 0.04, 0.05, 0.22);
+    const grip = this.box(node, gripMat, 0.036, 0.11, 0.05, 0, -0.065, 0.06);
+    grip.rotation.x = 0.2;
 
     return node;
   }
 
   public setWeapon(weaponId: WeaponId): void {
     this.activeWeapon = weaponId;
-    this.arNode.setEnabled(weaponId === 'assault_rifle');
-    this.pistolNode.setEnabled(weaponId === 'pistol');
-    this.muzzleFlash.position.z = weaponId === 'assault_rifle' ? 0.5 : 0.16;
+    this.arNode.visible = weaponId === 'assault_rifle';
+    this.pistolNode.visible = weaponId === 'pistol';
+    this.muzzleFlash.position.z = weaponId === 'assault_rifle' ? -0.5 : -0.16;
   }
 
-  public triggerShoot(targetPoint: Vector3): void {
+  public triggerShoot(targetPoint: Vec3): void {
     this.recoilOffset = this.activeWeapon === 'assault_rifle' ? 0.045 : 0.06;
     this.flashTimer = 0.045;
-    this.muzzleFlash.isVisible = true;
-    this.spawnTracer(targetPoint);
+    this.muzzleFlash.visible = true;
+
+    const start = new Vector3();
+    this.muzzleFlash.getWorldPosition(start);
+    const [tx, ty, tz] = gameVecToThree(targetPoint);
+    this.spawnTracerThree(start, new Vector3(tx, ty, tz));
   }
 
-  private spawnTracer(targetPoint: Vector3): void {
-    const start = this.muzzleFlash.getAbsolutePosition().clone();
-    this.spawnTracerFromTo(start, targetPoint);
+  public spawnTracerFromTo(start: Vec3, targetPoint: Vec3): void {
+    const [sx, sy, sz] = gameVecToThree(start);
+    const [tx, ty, tz] = gameVecToThree(targetPoint);
+    this.spawnTracerThree(new Vector3(sx, sy, sz), new Vector3(tx, ty, tz));
   }
 
-  public spawnTracerFromTo(start: Vector3, targetPoint: Vector3): void {
-    const dist = Vector3.Distance(start, targetPoint);
-    if (dist < 0.5) return;
+  private spawnTracerThree(start: Vector3, targetPoint: Vector3): void {
+    if (start.distanceTo(targetPoint) < 0.5) return;
 
-    const tracer = MeshBuilder.CreateLines(
-      'tracer',
-      { points: [start, targetPoint] },
-      this.scene
-    );
-    tracer.color = new Color3(1.0, 0.9, 0.45);
-    tracer.alpha = 0.75;
+    const geometry = new BufferGeometry().setFromPoints([start, targetPoint]);
+    const material = new LineBasicMaterial({
+      color: new Color(1.0, 0.9, 0.45),
+      transparent: true,
+      opacity: 0.75,
+    });
+    const tracer = new Line(geometry, material);
+    tracer.name = 'tracer';
+    this.scene.add(tracer);
     setTimeout(() => {
-      tracer.dispose();
+      tracer.removeFromParent();
+      geometry.dispose();
+      material.dispose();
     }, 55);
   }
 
@@ -146,16 +155,16 @@ export class WeaponViewModel {
     if (this.flashTimer > 0) {
       this.flashTimer -= dt;
       if (this.flashTimer <= 0) {
-        this.muzzleFlash.isVisible = false;
+        this.muzzleFlash.visible = false;
       }
     }
 
-    const pos = Vector3.Lerp(this.hipPos, this.adsPos, this.adsBlend);
+    const pos = this.hipPos.clone().lerp(this.adsPos, this.adsBlend);
     const bob = speed > 0.5 ? Math.sin(performance.now() * 0.012) * 0.008 * (1 - this.adsBlend * 0.7) : 0;
     pos.y += bob - this.reloadTilt * 0.15;
-    pos.z -= this.recoilOffset;
+    pos.z += this.recoilOffset;
 
-    this.root.position.copyFrom(pos);
-    this.root.rotation.x = -this.recoilOffset * 1.4 + this.reloadTilt;
+    this.root.position.copy(pos);
+    this.root.rotation.x = this.recoilOffset * 1.4 - this.reloadTilt;
   }
 }

@@ -9,7 +9,7 @@ A fast-paced, browser-based **LAN Multiplayer First-Person Shooter (FPS)** set i
 ## Features
 - **LAN-First Multiplayer**: Host and play from one machine (`npm run host`); friends join via LAN IP or QR code with zero accounts or internet required.
 - **Server-Authoritative Combat**: 30 Hz Node.js + Colyseus simulation validating movement, hitscan raycasts, headshots, ammo, reloading, health, respawns, and FFA scoring.
-- **UET Taxila Campus Arena**: Condensed iconic core featuring Gate No. 1, Administration Block, Central Library, Jamia Masjid (dome & twin minarets), Academic Block (elevated walkway), and Central Quad — modeled procedurally with **Sculta** and rendered in **Babylon.js**.
+- **UET Taxila Campus Arena**: Condensed iconic core featuring Gate No. 1, Administration Block, Central Library, Jamia Masjid (dome & twin minarets), Academic Block (elevated walkway), and Central Quad — modeled procedurally with **Sculta** and rendered in **three.js**.
 - **Cross-Platform**: Supports desktop browsers (Windows, Linux, macOS) with Pointer Lock + drag-look fallback, and **Android browsers** with landscape touch controls (virtual joystick, drag-aim, fire/ADS/jump/reload buttons, left-handed option).
 - **Weapons & Audio**: `AK-47 Taxila` (automatic) and `P92 Tactical` (semi-automatic), local Web Audio API sound synthesis, and `Low / Medium / High` graphics presets.
 
@@ -63,7 +63,7 @@ What `npm run host` does:
 ```text
 uet-frontline/
 ├── apps/
-│   ├── client/             # Vite + Babylon.js + Web Audio + Desktop/Mobile Input + HUD
+│   ├── client/             # Vite + three.js + Web Audio + Desktop/Mobile Input + HUD
 │   └── server/             # Node.js + Colyseus authoritative MatchRoom & LAN Host CLI
 ├── packages/
 │   └── shared/             # Shared TypeScript types, weapon configs, physics & AABB colliders
@@ -87,4 +87,4 @@ uet-frontline/
 ## Disclaimer & Attribution
 - **Disclaimer**: *UET FRONTLINE* is an independent, fan-made open-source project and is **not affiliated with, endorsed by, or officially connected to** the University of Engineering and Technology (UET) Taxila.
 - **Map Data**: Campus layout references © OpenStreetMap contributors (ODbL).
-- **3D Pipeline**: Built with [Sculta](https://github.com/wrong-nebula/sculta), [Babylon.js](https://www.babylonjs.com/), and [Colyseus](https://colyseus.io/).
+- **3D Pipeline**: Built with [Sculta](https://github.com/wrong-nebula/sculta), [three.js](https://threejs.org/), and [Colyseus](https://colyseus.io/).
