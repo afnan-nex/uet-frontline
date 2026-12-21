@@ -1,0 +1,6 @@
+units("meters")
+# University Auditorium — UET Taxila
+
+acoustic_dome = box(12.0, 12.0, 2.2) | align("z", "min", 10.9) | move(0.0, 2, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("university_auditorium/dome")
+south_foyer = box(18.0, 8.0, 5.2) | align("z", "min", 0.0) | move(0.0, -14, 0) | mat("m_1", color=(0.57, 0.24, 0.19), roughness=0.84) | group("university_auditorium/foyer")
+signboard___university_auditorium = box(12.6, 0.25, 1.5) | align("z", "min", 5.25) | move(0.0, -18.1, 0) | mat("m_8", color=(0.12, 0.25, 0.22), roughness=0.84) | group("university_auditorium/signage")

@@ -1,0 +1,18 @@
+units("meters")
+# Canal Link Bridge (Overpass) — UET Taxila
+
+bridge_deck_main = box(120, 14.0, 1.0) | align("z", "min", 5.5) | move(0.0, 0.0, 0) | mat("m_4", color=(0.56, 0.54, 0.51), roughness=0.84) | group("canal_link_bridge/deck")
+approach_ramp_west = box(26, 14.0, 5.5) | align("z", "min", 2.75) | move(-72, 0.0, 0) | mat("m_3", color=(0.74, 0.7, 0.62), roughness=0.84) | group("canal_link_bridge/ramps")
+approach_ramp_east = box(26, 14.0, 5.5) | align("z", "min", 2.75) | move(72, 0.0, 0) | mat("m_3", color=(0.74, 0.7, 0.62), roughness=0.84) | group("canal_link_bridge/ramps")
+guardrail_north = box(120, 0.55, 1.1) | align("z", "min", 6.5) | move(0.0, 6.7, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("canal_link_bridge/railings")
+guardrail_south = box(120, 0.55, 1.1) | align("z", "min", 6.5) | move(0.0, -6.7, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("canal_link_bridge/railings")
+median_divider = box(120, 0.6, 0.55) | align("z", "min", 6.5) | move(0.0, 0.0, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("canal_link_bridge/deck")
+pier__48_n = box(2.8, 2.8, 5.5) | align("z", "min", 0.0) | move(-48, 4.5, 0) | mat("m_0", color=(0.69, 0.68, 0.66), roughness=0.84) | group("canal_link_bridge/piers")
+pier__48_s = box(2.8, 2.8, 5.5) | align("z", "min", 0.0) | move(-48, -4.5, 0) | mat("m_0", color=(0.69, 0.68, 0.66), roughness=0.84) | group("canal_link_bridge/piers")
+pier__24_n = box(2.8, 2.8, 5.5) | align("z", "min", 0.0) | move(-24, 4.5, 0) | mat("m_0", color=(0.69, 0.68, 0.66), roughness=0.84) | group("canal_link_bridge/piers")
+pier__24_s = box(2.8, 2.8, 5.5) | align("z", "min", 0.0) | move(-24, -4.5, 0) | mat("m_0", color=(0.69, 0.68, 0.66), roughness=0.84) | group("canal_link_bridge/piers")
+pier_24_n = box(2.8, 2.8, 5.5) | align("z", "min", 0.0) | move(24, 4.5, 0) | mat("m_0", color=(0.69, 0.68, 0.66), roughness=0.84) | group("canal_link_bridge/piers")
+pier_24_s = box(2.8, 2.8, 5.5) | align("z", "min", 0.0) | move(24, -4.5, 0) | mat("m_0", color=(0.69, 0.68, 0.66), roughness=0.84) | group("canal_link_bridge/piers")
+pier_48_n = box(2.8, 2.8, 5.5) | align("z", "min", 0.0) | move(48, 4.5, 0) | mat("m_0", color=(0.69, 0.68, 0.66), roughness=0.84) | group("canal_link_bridge/piers")
+pier_48_s = box(2.8, 2.8, 5.5) | align("z", "min", 0.0) | move(48, -4.5, 0) | mat("m_0", color=(0.69, 0.68, 0.66), roughness=0.84) | group("canal_link_bridge/piers")
+signboard___canal_link_bridge = box(10.5, 0.25, 1.5) | align("z", "min", 8.2) | move(0.0, -6.95, 0) | mat("m_8", color=(0.12, 0.25, 0.22), roughness=0.84) | group("canal_link_bridge/signage")

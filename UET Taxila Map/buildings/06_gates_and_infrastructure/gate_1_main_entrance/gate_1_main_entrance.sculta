@@ -1,0 +1,10 @@
+units("meters")
+# Gate 1 (Main Entrance) — UET Taxila
+
+guardhouse_west = box(5.0, 5.0, 4.2) | align("z", "min", 0.0) | move(-11.5, 0.0, 0) | mat("m_0", color=(0.92, 0.89, 0.82), roughness=0.84) | group("gate_1_main_entrance/guard")
+guardhouse_east = box(5.0, 5.0, 4.2) | align("z", "min", 0.0) | move(11.5, 0.0, 0) | mat("m_0", color=(0.92, 0.89, 0.82), roughness=0.84) | group("gate_1_main_entrance/guard")
+pillar_west = box(2.2, 2.4, 7.6) | align("z", "min", 0.0) | move(-7.8, 0.0, 0) | mat("m_1", color=(0.59, 0.29, 0.2), roughness=0.84) | group("gate_1_main_entrance/arch")
+pillar_east = box(2.2, 2.4, 7.6) | align("z", "min", 0.0) | move(7.8, 0.0, 0) | mat("m_1", color=(0.59, 0.29, 0.2), roughness=0.84) | group("gate_1_main_entrance/arch")
+main_arch_beam = box(19.0, 2.8, 2.0) | align("z", "min", 6.2) | move(0.0, 0.0, 0) | mat("m_1", color=(0.59, 0.29, 0.2), roughness=0.84) | group("gate_1_main_entrance/arch")
+top_fascia = box(20.0, 3.1, 0.65) | align("z", "min", 8.2) | move(0.0, 0.0, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("gate_1_main_entrance/arch")
+signboard___uet_taxila_gate_no_1 = box(13.6, 0.25, 1.65) | align("z", "min", 6.45) | move(0.0, -1.55, 0) | mat("m_8", color=(0.12, 0.25, 0.22), roughness=0.84) | group("gate_1_main_entrance/signage")

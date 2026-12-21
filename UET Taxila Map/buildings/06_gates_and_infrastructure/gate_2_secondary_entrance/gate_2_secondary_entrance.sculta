@@ -1,0 +1,8 @@
+units("meters")
+# Gate 2 (Secondary Entrance) — UET Taxila
+
+guardhouse_n = box(4.2, 4.2, 3.8) | align("z", "min", 0.0) | move(-8.5, 0.0, 0) | mat("m_0", color=(0.92, 0.89, 0.82), roughness=0.84) | group("gate_2_secondary_entrance/guard")
+pillar_w = box(1.8, 2.0, 6.4) | align("z", "min", 0.0) | move(-5.2, 0.0, 0) | mat("m_1", color=(0.59, 0.29, 0.2), roughness=0.84) | group("gate_2_secondary_entrance/arch")
+pillar_e = box(1.8, 2.0, 6.4) | align("z", "min", 0.0) | move(5.2, 0.0, 0) | mat("m_1", color=(0.59, 0.29, 0.2), roughness=0.84) | group("gate_2_secondary_entrance/arch")
+arch_beam = box(13.0, 2.4, 1.6) | align("z", "min", 5.2) | move(0.0, 0.0, 0) | mat("m_1", color=(0.59, 0.29, 0.2), roughness=0.84) | group("gate_2_secondary_entrance/arch")
+signboard___gate_no_2 = box(10.6, 0.25, 1.4) | align("z", "min", 5.4) | move(0.0, -1.35, 0) | mat("m_8", color=(0.12, 0.25, 0.22), roughness=0.84) | group("gate_2_secondary_entrance/signage")

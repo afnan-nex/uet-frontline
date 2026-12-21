@@ -1,0 +1,17 @@
+units("meters")
+# Sports Complex & Gymnasium — UET Taxila
+
+arena_floor = box(44, 36, 0.35) | align("z", "min", 0.0) | move(0.0, 0.0, 0) | mat("m_3", color=(0.74, 0.7, 0.62), roughness=0.84) | group("sports_complex_and_gymnasium/hall")
+wall_n = box(44, 0.7, 10.5) | align("z", "min", 0.35) | move(0.0, 17.6, 0) | mat("m_0", color=(0.85, 0.87, 0.89), roughness=0.84) | group("sports_complex_and_gymnasium/walls")
+wall_w = box(0.7, 36, 10.5) | align("z", "min", 0.35) | move(-21.6, 0.0, 0) | mat("m_0", color=(0.85, 0.87, 0.89), roughness=0.84) | group("sports_complex_and_gymnasium/walls")
+wall_e = box(0.7, 36, 10.5) | align("z", "min", 0.35) | move(21.6, 0.0, 0) | mat("m_0", color=(0.85, 0.87, 0.89), roughness=0.84) | group("sports_complex_and_gymnasium/walls")
+wall_s_w = box(16, 0.7, 10.5) | align("z", "min", 0.35) | move(-14.0, -17.6, 0) | mat("m_0", color=(0.85, 0.87, 0.89), roughness=0.84) | group("sports_complex_and_gymnasium/walls")
+wall_s_e = box(16, 0.7, 10.5) | align("z", "min", 0.35) | move(14.0, -17.6, 0) | mat("m_0", color=(0.85, 0.87, 0.89), roughness=0.84) | group("sports_complex_and_gymnasium/walls")
+door_lintel = box(12, 0.7, 6.05) | align("z", "min", 4.8) | move(0.0, -17.6, 0) | mat("m_0", color=(0.85, 0.87, 0.89), roughness=0.84) | group("sports_complex_and_gymnasium/walls")
+vault_tier_1 = box(45.2, 37.2, 1.2) | align("z", "min", 10.85) | move(0.0, 0.0, 0) | mat("m_4", color=(0.56, 0.54, 0.51), roughness=0.84) | group("sports_complex_and_gymnasium/roof")
+vault_tier_2 = box(32.0, 37.2, 1.1) | align("z", "min", 12.05) | move(0.0, 0.0, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("sports_complex_and_gymnasium/roof")
+vault_crown = box(16.0, 37.2, 0.9) | align("z", "min", 13.15) | move(0.0, 0.0, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("sports_complex_and_gymnasium/roof")
+west_side_wing = box(7.0, 26, 5.2) | align("z", "min", 0.0) | move(-25.5, 0.0, 0) | mat("m_1", color=(0.32, 0.42, 0.53), roughness=0.84) | group("sports_complex_and_gymnasium/wings")
+east_side_wing = box(7.0, 26, 5.2) | align("z", "min", 0.0) | move(25.5, 0.0, 0) | mat("m_1", color=(0.32, 0.42, 0.53), roughness=0.84) | group("sports_complex_and_gymnasium/wings")
+front_canopy = box(14.0, 5.6, 0.55) | align("z", "min", 4.6) | move(0.0, -20.5, 0) | mat("m_1", color=(0.32, 0.42, 0.53), roughness=0.84) | group("sports_complex_and_gymnasium/portico")
+signboard___sports_complex = box(12.2, 0.25, 1.6) | align("z", "min", 5.2) | move(0.0, -23.4, 0) | mat("m_8", color=(0.12, 0.25, 0.22), roughness=0.84) | group("sports_complex_and_gymnasium/signage")

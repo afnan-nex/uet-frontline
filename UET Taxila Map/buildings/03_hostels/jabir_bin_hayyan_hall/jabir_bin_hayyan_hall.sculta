@@ -1,0 +1,40 @@
+units("meters")
+
+# Jabir Bin Hayyan Hall (Boys Hostel) — UET Taxila
+# L-shaped 3-story residential hostel with enterable lobby, mess/dining hall,
+# common room, student corridors/rooms, stairs, rooftop water tank, and
+# visible entrance signboard ("JABIR BIN HAYYAN HALL") above main door.
+
+# 1. Site & Lawn
+jbh_site = box(82, 68, 0.30) | align("z", "max", 0) | move(24, -10, 0) | mat("paving", color=(0.68, 0.65, 0.59), roughness=0.90) | group("jbh/site")
+jbh_lawn = box(48, 36, 0.14) | align("z", "min", 0) | move(35, 10, 0) | mat("lawn", color=(0.24, 0.48, 0.22), roughness=0.95) | group("jbh/site")
+
+# 2. Floor Slabs (GF y=0, F1 y=3.6, F2 y=7.2, Roof y=10.8)
+ns_gf = box(18, 56, 0.30) | align("z", "min", 0) | move(0, 0, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("jbh/slabs")
+ew_gf = box(50, 18, 0.30) | align("z", "min", 0) | move(34, -19, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("jbh/slabs")
+ns_f1 = box(18, 56, 0.30) | align("z", "min", 3.6) | move(0, 0, 0) | mat("trim", color=(0.78, 0.74, 0.67), roughness=0.85) | group("jbh/slabs")
+ew_f1 = box(50, 18, 0.30) | align("z", "min", 3.6) | move(34, -19, 0) | mat("trim", color=(0.78, 0.74, 0.67), roughness=0.85) | group("jbh/slabs")
+ns_f2 = box(18, 56, 0.30) | align("z", "min", 7.2) | move(0, 0, 0) | mat("trim", color=(0.78, 0.74, 0.67), roughness=0.85) | group("jbh/slabs")
+ew_f2 = box(50, 18, 0.30) | align("z", "min", 7.2) | move(34, -19, 0) | mat("trim", color=(0.78, 0.74, 0.67), roughness=0.85) | group("jbh/slabs")
+ns_roof = box(18.6, 56.6, 0.35) | align("z", "min", 10.8) | move(0, 0, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("jbh/roof")
+ew_roof = box(50.6, 18.6, 0.35) | align("z", "min", 10.8) | move(34, -19, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("jbh/roof")
+
+# 3. Outer Walls (with real entrance doorway cutout on south facade!)
+ns_wall_w = box(0.6, 56, 10.5) | align("z", "min", 0.3) | move(-8.7, 0, 0) | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("jbh/walls")
+ns_wall_n = box(18, 0.6, 10.5) | align("z", "min", 0.3) | move(0, 27.7, 0) | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("jbh/walls")
+ns_wall_e = box(0.6, 38, 10.5) | align("z", "min", 0.3) | move(8.7, 9, 0) | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("jbh/walls")
+ew_wall_n = box(50, 0.6, 10.5) | align("z", "min", 0.3) | move(34, -10.3, 0) | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("jbh/walls")
+ew_wall_e = box(0.6, 18, 10.5) | align("z", "min", 0.3) | move(58.7, -19, 0) | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("jbh/walls")
+south_wall_full = (box(68, 0.6, 10.5) | align("z", "min", 0.3) | move(25, -27.7, 0)) - (box(4.4, 1.2, 3.0) | align("z", "min", 0.3) | move(0, -27.7, 0)) | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("jbh/walls")
+
+# 4. Main Entrance Porch & Signboard ("JABIR BIN HAYYAN HALL")
+jbh_porch_step = box(10.0, 4.5, 0.32) | align("z", "min", 0) | move(0, -30.2, 0) | mat("brick", color=(0.60, 0.30, 0.22), roughness=0.86) | group("jbh/portico")
+jbh_porch_canopy = box(10.4, 4.8, 0.50) | align("z", "min", 3.6) | move(0, -30.3, 0) | mat("brick", color=(0.60, 0.30, 0.22), roughness=0.82) | group("jbh/portico")
+jbh_col_l = box(0.65, 0.65, 3.28) | align("z", "min", 0.32) | move(-4.2, -32.0, 0) | mat("trim", color=(0.90, 0.86, 0.78), roughness=0.8) | group("jbh/portico")
+jbh_col_r = box(0.65, 0.65, 3.28) | align("z", "min", 0.32) | move(4.2, -32.0, 0) | mat("trim", color=(0.90, 0.86, 0.78), roughness=0.8) | group("jbh/portico")
+# Nameplate Signboard above main entrance door
+jbh_sign_board = box(9.8, 0.25, 1.55) | align("z", "min", 4.15) | move(0, -32.55, 0) | mat("sign_green", color=(0.09, 0.27, 0.17), roughness=0.5) | group("jbh/signage")
+
+# 5. Rooftop Parapets, Stair Bulkhead & Overhead Water Tank
+jbh_stair_head = box(6.5, 6.5, 3.0) | align("z", "min", 11.15) | move(0, -14, 0) | mat("brick", color=(0.60, 0.30, 0.22), roughness=0.85) | group("jbh/roof")
+jbh_water_tank = box(5.5, 5.5, 3.2) | align("z", "min", 11.15) | move(0, 18, 0) | mat("concrete", color=(0.66, 0.63, 0.58), roughness=0.9) | group("jbh/roof")

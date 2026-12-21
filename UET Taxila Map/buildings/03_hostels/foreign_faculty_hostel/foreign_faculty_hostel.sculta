@@ -1,0 +1,12 @@
+units("meters")
+# Foreign Faculty Hostel — UET Taxila
+
+garden_lawn = box(12, 42, 0.14) | align("z", "min", 0.0) | move(-6, 0.0, 0) | mat("m_6", color=(0.24, 0.48, 0.22), roughness=0.84) | group("foreign_faculty_hostel/site")
+main_suite_block = box(14, 40, 10.6) | align("z", "min", 0.0) | move(4, 0.0, 0) | mat("m_0", color=(0.89, 0.85, 0.77), roughness=0.84) | group("foreign_faculty_hostel/main")
+stepped_terrace_n = box(16, 8, 7.2) | align("z", "min", 0.0) | move(2, 21, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("foreign_faculty_hostel/terrace")
+stepped_terrace_s = box(16, 8, 7.2) | align("z", "min", 0.0) | move(2, -21, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("foreign_faculty_hostel/terrace")
+balcony_f1 = box(1.2, 38, 0.28) | align("z", "min", 3.6) | move(-3.4, 0.0, 0) | mat("m_1", color=(0.48, 0.36, 0.27), roughness=0.84) | group("foreign_faculty_hostel/main")
+balcony_f2 = box(1.2, 38, 0.28) | align("z", "min", 7.2) | move(-3.4, 0.0, 0) | mat("m_1", color=(0.48, 0.36, 0.27), roughness=0.84) | group("foreign_faculty_hostel/main")
+roof_parapet = box(14.6, 40.6, 0.8) | align("z", "min", 10.6) | move(4, 0.0, 0) | mat("m_1", color=(0.48, 0.36, 0.27), roughness=0.84) | group("foreign_faculty_hostel/roof")
+west_porch_canopy = box(4.4, 11.0, 0.5) | align("z", "min", 3.6) | move(-5.2, 0.0, 0) | mat("m_1", color=(0.48, 0.36, 0.27), roughness=0.84) | group("foreign_faculty_hostel/portico")
+signboard___foreign_faculty = box(0.25, 10.0, 1.5) | align("z", "min", 4.15) | move(-7.5, 0.0, 0) | mat("m_8", color=(0.12, 0.25, 0.22), roughness=0.84) | group("foreign_faculty_hostel/signage")

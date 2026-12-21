@@ -1,0 +1,18 @@
+units("meters")
+# Fatima Girls Hostel — UET Taxila
+
+site_pad = box(48, 42, 0.3) | align("z", "min", -0.3) | move(0.0, 0.0, 0) | mat("m_3", color=(0.74, 0.7, 0.62), roughness=0.84) | group("fatima_girls_hostel/site")
+inner_garden_lawn = box(40, 14, 0.14) | align("z", "min", 0.0) | move(0.0, 0.0, 0) | mat("m_6", color=(0.24, 0.48, 0.22), roughness=0.84) | group("fatima_girls_hostel/courtyard")
+central_walkway = box(4.4, 14, 0.2) | align("z", "min", 0.0) | move(0.0, 0.0, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("fatima_girls_hostel/courtyard")
+north_block_body = box(38, 11, 10.6) | align("z", "min", 0.0) | move(0.0, 13, 0) | mat("m_0", color=(0.95, 0.93, 0.91), roughness=0.84) | group("fatima_girls_hostel/north")
+north_block_roof = box(38.6, 11.6, 0.35) | align("z", "min", 10.6) | move(0.0, 13, 0) | mat("m_4", color=(0.56, 0.54, 0.51), roughness=0.84) | group("fatima_girls_hostel/north")
+north_balcony_f1 = box(38, 0.8, 0.25) | align("z", "min", 3.6) | move(0.0, 7.2, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("fatima_girls_hostel/north")
+north_balcony_f2 = box(38, 0.8, 0.25) | align("z", "min", 7.2) | move(0.0, 7.2, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("fatima_girls_hostel/north")
+south_block_body = box(38, 11, 10.6) | align("z", "min", 0.0) | move(0.0, -13, 0) | mat("m_0", color=(0.95, 0.93, 0.91), roughness=0.84) | group("fatima_girls_hostel/south")
+south_block_roof = box(38.6, 11.6, 0.35) | align("z", "min", 10.6) | move(0.0, -13, 0) | mat("m_4", color=(0.56, 0.54, 0.51), roughness=0.84) | group("fatima_girls_hostel/south")
+south_balcony_f1 = box(38, 0.8, 0.25) | align("z", "min", 3.6) | move(0.0, -7.2, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("fatima_girls_hostel/south")
+south_balcony_f2 = box(38, 0.8, 0.25) | align("z", "min", 7.2) | move(0.0, -7.2, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("fatima_girls_hostel/south")
+east_gate_arch = box(2.2, 12.0, 0.8) | align("z", "min", 3.8) | move(20.5, 0.0, 0) | mat("m_1", color=(0.61, 0.34, 0.44), roughness=0.84) | group("fatima_girls_hostel/gate")
+gate_pillar_n = box(2.0, 1.4, 4.6) | align("z", "min", 0.0) | move(20.5, 5.5, 0) | mat("m_1", color=(0.61, 0.34, 0.44), roughness=0.84) | group("fatima_girls_hostel/gate")
+gate_pillar_s = box(2.0, 1.4, 4.6) | align("z", "min", 0.0) | move(20.5, -5.5, 0) | mat("m_1", color=(0.61, 0.34, 0.44), roughness=0.84) | group("fatima_girls_hostel/gate")
+signboard___fatima_girls_hostel = box(0.25, 10.4, 1.5) | align("z", "min", 4.6) | move(21.75, 0.0, 0) | mat("m_8", color=(0.12, 0.25, 0.22), roughness=0.84) | group("fatima_girls_hostel/signage")

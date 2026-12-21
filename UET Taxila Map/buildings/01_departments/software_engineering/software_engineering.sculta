@@ -1,0 +1,13 @@
+units("meters")
+# Department of Software Engineering — UET Taxila
+
+site_pad = box(56, 46, 0.3) | align("z", "min", -0.3) | move(0.0, 0.0, 0) | mat("m_3", color=(0.74, 0.7, 0.62), roughness=0.84) | group("software_engineering/site")
+inner_court_lawn = box(14, 16, 0.14) | align("z", "min", 0.0) | move(0.0, 0.0, 0) | mat("m_6", color=(0.24, 0.48, 0.22), roughness=0.84) | group("software_engineering/courtyard")
+west_wing = box(14, 38, 8.2) | align("z", "min", 0.0) | move(-14.5, 0.0, 0) | mat("m_0", color=(0.89, 0.85, 0.77), roughness=0.84) | group("software_engineering/wings")
+east_wing = box(14, 34, 8.2) | align("z", "min", 0.0) | move(14.5, 2, 0) | mat("m_0", color=(0.89, 0.85, 0.77), roughness=0.84) | group("software_engineering/wings")
+north_link = box(15, 11, 8.2) | align("z", "min", 0.0) | move(0.0, 13, 0) | mat("m_0", color=(0.89, 0.85, 0.77), roughness=0.84) | group("software_engineering/wings")
+solar_west = box(10.5, 30, 0.16) | align("z", "min", 8.25) | move(-14.5, 0.0, 0) | mat("m_5", color=(0.12, 0.17, 0.28), roughness=0.84) | group("software_engineering/solar")
+solar_east = box(10.5, 26, 0.16) | align("z", "min", 8.25) | move(14.5, 2, 0) | mat("m_5", color=(0.12, 0.17, 0.28), roughness=0.84) | group("software_engineering/solar")
+solar_north = box(12, 8, 0.16) | align("z", "min", 8.25) | move(0.0, 13, 0) | mat("m_5", color=(0.12, 0.17, 0.28), roughness=0.84) | group("software_engineering/solar")
+entrance_canopy = box(13, 5, 0.5) | align("z", "min", 3.8) | move(0.0, -12, 0) | mat("m_1", color=(0.55, 0.29, 0.23), roughness=0.84) | group("software_engineering/portico")
+signboard___department_of_software_engineering = box(11.8, 0.25, 1.5) | align("z", "min", 4.35) | move(0.0, -14.6, 0) | mat("m_8", color=(0.12, 0.25, 0.22), roughness=0.84) | group("software_engineering/signage")

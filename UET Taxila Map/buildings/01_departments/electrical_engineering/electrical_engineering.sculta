@@ -1,0 +1,194 @@
+units("meters")
+
+# Department of Electrical Engineering — UET Taxila
+# Two connected 2-story courtyard blocks with enterable interiors, doorway/window
+# cutouts, covered verandas, central courtyard, stairs, and rooftop solar arrays.
+# Ground level Z = 0 (Sculta Z-up convention matching repo .sculta files).
+
+# ==============================================================================
+# Palette Materials
+# ==============================================================================
+# cream plaster, terracotta brick accent, concrete trim, dark glass,
+# solar panel slate blue, courtyard lawn, paving stone, dark wood door
+
+# ==============================================================================
+# 1. SITE PLINTH, APPROACH PLAZA & COURTYARD GROUND
+# ==============================================================================
+site_pad = box(106, 86, 0.30) | align("z", "max", 0) | move(18, 0, 0) | mat("paving", color=(0.68, 0.65, 0.59), roughness=0.90) | group("ee/site")
+approach_plaza = box(14, 18, 0.36) | align("z", "min", -0.30) | move(-34, 0, 0) | mat("plaza", color=(0.74, 0.70, 0.62), roughness=0.86) | group("ee/site")
+main_courtyard_lawn = box(26, 48, 0.14) | align("z", "min", 0) | mat("lawn", color=(0.24, 0.48, 0.22), roughness=0.95) | group("ee/site")
+main_cy_path_ns = box(3.0, 48, 0.18) | align("z", "min", 0) | mat("cy_path", color=(0.76, 0.72, 0.64), roughness=0.88) | group("ee/site")
+main_cy_path_ew = box(26, 3.0, 0.18) | align("z", "min", 0) | mat("cy_path", color=(0.76, 0.72, 0.64), roughness=0.88) | group("ee/site")
+# Small courtyard shaded shelter/gazebo visible in satellite crop
+cy_kiosk_base = box(5.5, 5.5, 0.35) | align("z", "min", 0) | move(-5, 3, 0) | mat("kiosk_base", color=(0.62, 0.58, 0.52), roughness=0.88) | group("ee/site")
+cy_kiosk_roof = box(6.0, 6.0, 0.30) | align("z", "min", 2.95) | move(-5, 3, 0) | mat("kiosk_roof", color=(0.56, 0.28, 0.21), roughness=0.82) | group("ee/site")
+cy_kiosk_p1 = box(0.35, 0.35, 2.6) | align("z", "min", 0.35) | move(-7.3, 0.7, 0) | mat("kiosk_col", color=(0.82, 0.77, 0.68), roughness=0.8) | group("ee/site")
+cy_kiosk_p2 = box(0.35, 0.35, 2.6) | align("z", "min", 0.35) | move(-2.7, 0.7, 0) | mat("kiosk_col", color=(0.82, 0.77, 0.68), roughness=0.8) | group("ee/site")
+cy_kiosk_p3 = box(0.35, 0.35, 2.6) | align("z", "min", 0.35) | move(-7.3, 5.3, 0) | mat("kiosk_col", color=(0.82, 0.77, 0.68), roughness=0.8) | group("ee/site")
+cy_kiosk_p4 = box(0.35, 0.35, 2.6) | align("z", "min", 0.35) | move(-2.7, 5.3, 0) | mat("kiosk_col", color=(0.82, 0.77, 0.68), roughness=0.8) | group("ee/site")
+
+# Extension courtyard lawn
+ext_courtyard_lawn = box(14, 24, 0.14) | align("z", "min", 0) | move(55, 0, 0) | mat("lawn", color=(0.24, 0.48, 0.22), roughness=0.95) | group("ee/site")
+
+# ==============================================================================
+# 2. MAIN BLOCK — WEST COURTYARD (54m E-W x 78m N-S, 2 Stories, Enterable)
+#    Inner courtyard opening: X in [-13, 13], Y in [-25, 25]
+#    Wing outer bounds: X in [-27, 27], Y in [-39, 39]
+# ==============================================================================
+# Raised floor slab (ground floor terrace at Z = 0.0..0.3)
+m_slab_w = box(14, 78, 0.30) | align("z", "min", 0) | move(-20, 0, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/main/slabs")
+m_slab_e = box(14, 78, 0.30) | align("z", "min", 0) | move(20, 0, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/main/slabs")
+m_slab_n = box(26, 14, 0.30) | align("z", "min", 0) | move(0, 32, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/main/slabs")
+m_slab_s = box(26, 14, 0.30) | align("z", "min", 0) | move(0, -32, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/main/slabs")
+
+# First floor slab (Z = 4.2..4.5)
+m_f1_w = box(14, 78, 0.30) | align("z", "min", 4.2) | move(-20, 0, 0) | mat("slab", color=(0.78, 0.74, 0.67), roughness=0.85) | group("ee/main/slabs")
+m_f1_e = box(14, 78, 0.30) | align("z", "min", 4.2) | move(20, 0, 0) | mat("slab", color=(0.78, 0.74, 0.67), roughness=0.85) | group("ee/main/slabs")
+m_f1_n = box(26, 14, 0.30) | align("z", "min", 4.2) | move(0, 32, 0) | mat("slab", color=(0.78, 0.74, 0.67), roughness=0.85) | group("ee/main/slabs")
+m_f1_s = box(26, 14, 0.30) | align("z", "min", 4.2) | move(0, -32, 0) | mat("slab", color=(0.78, 0.74, 0.67), roughness=0.85) | group("ee/main/slabs")
+
+# Roof slab (Z = 8.4..8.7)
+m_roof_w = box(14.4, 78.4, 0.35) | align("z", "min", 8.4) | move(-20, 0, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/main/roof")
+m_roof_e = box(14.4, 78.4, 0.35) | align("z", "min", 8.4) | move(20, 0, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/main/roof")
+m_roof_n = box(26, 14.4, 0.35) | align("z", "min", 8.4) | move(0, 32, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/main/roof")
+m_roof_s = box(26, 14.4, 0.35) | align("z", "min", 8.4) | move(0, -32, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/main/roof")
+
+# Outer walls with REAL main doorway & courtyard doorway cutouts (hollow wings!)
+# West outer wall (main entrance facade at X = -27)
+m_wall_west_solid = box(0.6, 78, 8.1) | align("z", "min", 0.3) | move(-26.7, 0, 0)
+m_west_door_cut = box(1.2, 4.6, 3.0) | align("z", "min", 0.3) | move(-26.7, 0, 0)
+m_west_cy_win_n1 = box(1.2, 4.2, 1.8) | align("z", "min", 1.5) | move(-26.7, 12, 0)
+m_west_cy_win_n2 = box(1.2, 4.2, 1.8) | align("z", "min", 1.5) | move(-26.7, 22, 0)
+m_west_cy_win_n3 = box(1.2, 4.2, 1.8) | align("z", "min", 1.5) | move(-26.7, 31, 0)
+m_west_cy_win_s1 = box(1.2, 4.2, 1.8) | align("z", "min", 1.5) | move(-26.7, -12, 0)
+m_west_cy_win_s2 = box(1.2, 4.2, 1.8) | align("z", "min", 1.5) | move(-26.7, -22, 0)
+m_west_cy_win_s3 = box(1.2, 4.2, 1.8) | align("z", "min", 1.5) | move(-26.7, -31, 0)
+m_west_uwin_c = box(1.2, 4.2, 1.8) | align("z", "min", 5.5) | move(-26.7, 0, 0)
+m_west_uwin_n1 = box(1.2, 4.2, 1.8) | align("z", "min", 5.5) | move(-26.7, 12, 0)
+m_west_uwin_n2 = box(1.2, 4.2, 1.8) | align("z", "min", 5.5) | move(-26.7, 22, 0)
+m_west_uwin_n3 = box(1.2, 4.2, 1.8) | align("z", "min", 5.5) | move(-26.7, 31, 0)
+m_west_uwin_s1 = box(1.2, 4.2, 1.8) | align("z", "min", 5.5) | move(-26.7, -12, 0)
+m_west_uwin_s2 = box(1.2, 4.2, 1.8) | align("z", "min", 5.5) | move(-26.7, -22, 0)
+m_west_uwin_s3 = box(1.2, 4.2, 1.8) | align("z", "min", 5.5) | move(-26.7, -31, 0)
+m_wall_west = m_wall_west_solid - m_west_door_cut - m_west_cy_win_n1 - m_west_cy_win_n2 - m_west_cy_win_n3 - m_west_cy_win_s1 - m_west_cy_win_s2 - m_west_cy_win_s3 - m_west_uwin_c - m_west_uwin_n1 - m_west_uwin_n2 - m_west_uwin_n3 - m_west_uwin_s1 - m_west_uwin_s2 - m_west_uwin_s3 | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("ee/main/walls")
+
+# West inner courtyard wall (at X = -13.3) with central archway opening into courtyard
+m_wall_wi_solid = box(0.6, 50, 8.1) | align("z", "min", 0.3) | move(-13.3, 0, 0)
+m_wi_door_c = box(1.2, 4.4, 3.0) | align("z", "min", 0.3) | move(-13.3, 0, 0)
+m_wi_door_n = box(1.2, 2.4, 2.6) | align("z", "min", 0.3) | move(-13.3, 16, 0)
+m_wi_door_s = box(1.2, 2.4, 2.6) | align("z", "min", 0.3) | move(-13.3, -16, 0)
+m_wi_win_un = box(1.2, 4.4, 1.8) | align("z", "min", 5.5) | move(-13.3, 10, 0)
+m_wi_win_us = box(1.2, 4.4, 1.8) | align("z", "min", 5.5) | move(-13.3, -10, 0)
+m_wall_west_inner = m_wall_wi_solid - m_wi_door_c - m_wi_door_n - m_wi_door_s - m_wi_win_un - m_wi_win_us | mat("plaster", color=(0.86, 0.82, 0.74), roughness=0.82) | group("ee/main/walls")
+
+# East outer wall (at X = +26.7) with bridge corridor openings to Extension Block
+m_wall_east_solid = box(0.6, 78, 8.1) | align("z", "min", 0.3) | move(26.7, 0, 0)
+m_east_br_n = box(1.2, 3.8, 3.0) | align("z", "min", 0.3) | move(26.7, 15, 0)
+m_east_br_s = box(1.2, 3.8, 3.0) | align("z", "min", 0.3) | move(26.7, -15, 0)
+m_east_bru_n = box(1.2, 3.8, 2.8) | align("z", "min", 4.5) | move(26.7, 15, 0)
+m_east_bru_s = box(1.2, 3.8, 2.8) | align("z", "min", 4.5) | move(26.7, -15, 0)
+m_east_win_g = box(1.2, 4.6, 1.8) | align("z", "min", 1.5) | move(26.7, 0, 0)
+m_east_win_u = box(1.2, 4.6, 1.8) | align("z", "min", 5.5) | move(26.7, 0, 0)
+m_wall_east = m_wall_east_solid - m_east_br_n - m_east_br_s - m_east_bru_n - m_east_bru_s - m_east_win_g - m_east_win_u | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("ee/main/walls")
+
+# East inner courtyard wall (at X = +13.3) with central door
+m_wall_ei_solid = box(0.6, 50, 8.1) | align("z", "min", 0.3) | move(13.3, 0, 0)
+m_ei_door_c = box(1.2, 4.0, 2.9) | align("z", "min", 0.3) | move(13.3, 0, 0)
+m_wall_east_inner = m_wall_ei_solid - m_ei_door_c | mat("plaster", color=(0.86, 0.82, 0.74), roughness=0.82) | group("ee/main/walls")
+
+# North outer & inner walls (Y = +38.7 / +25.3)
+m_wall_north_outer = (box(54, 0.6, 8.1) | align("z", "min", 0.3) | move(0, 38.7, 0)) - (box(4.6, 1.2, 1.8) | align("z", "min", 1.5) | move(-10, 38.7, 0)) - (box(4.6, 1.2, 1.8) | align("z", "min", 1.5) | move(10, 38.7, 0)) - (box(4.6, 1.2, 1.8) | align("z", "min", 5.5) | move(-10, 38.7, 0)) - (box(4.6, 1.2, 1.8) | align("z", "min", 5.5) | move(10, 38.7, 0)) | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("ee/main/walls")
+m_wall_north_inner = (box(26, 0.6, 8.1) | align("z", "min", 0.3) | move(0, 25.3, 0)) - (box(3.6, 1.2, 2.9) | align("z", "min", 0.3) | move(0, 25.3, 0)) | mat("plaster", color=(0.86, 0.82, 0.74), roughness=0.82) | group("ee/main/walls")
+
+# South outer & inner walls (Y = -38.7 / -25.3)
+m_wall_south_outer = (box(54, 0.6, 8.1) | align("z", "min", 0.3) | move(0, -38.7, 0)) - (box(4.6, 1.2, 1.8) | align("z", "min", 1.5) | move(-10, -38.7, 0)) - (box(4.6, 1.2, 1.8) | align("z", "min", 1.5) | move(10, -38.7, 0)) - (box(4.6, 1.2, 1.8) | align("z", "min", 5.5) | move(-10, -38.7, 0)) - (box(4.6, 1.2, 1.8) | align("z", "min", 5.5) | move(10, -38.7, 0)) | mat("plaster", color=(0.88, 0.84, 0.76), roughness=0.82) | group("ee/main/walls")
+m_wall_south_inner = (box(26, 0.6, 8.1) | align("z", "min", 0.3) | move(0, -25.3, 0)) - (box(3.6, 1.2, 2.9) | align("z", "min", 0.3) | move(0, -25.3, 0)) | mat("plaster", color=(0.86, 0.82, 0.74), roughness=0.82) | group("ee/main/walls")
+
+# Interior partition walls & stairs (enterable classrooms & labs!)
+part_w_1 = (box(13.0, 0.35, 3.9) | align("z", "min", 0.3) | move(-20, 10, 0)) - (box(2.0, 0.8, 2.4) | align("z", "min", 0.3) | move(-16, 10, 0)) | mat("interior_wall", color=(0.91, 0.89, 0.84), roughness=0.85) | group("ee/main/interior")
+part_w_2 = (box(13.0, 0.35, 3.9) | align("z", "min", 0.3) | move(-20, -10, 0)) - (box(2.0, 0.8, 2.4) | align("z", "min", 0.3) | move(-16, -10, 0)) | mat("interior_wall", color=(0.91, 0.89, 0.84), roughness=0.85) | group("ee/main/interior")
+part_e_1 = (box(13.0, 0.35, 3.9) | align("z", "min", 0.3) | move(20, 10, 0)) - (box(2.0, 0.8, 2.4) | align("z", "min", 0.3) | move(16, 10, 0)) | mat("interior_wall", color=(0.91, 0.89, 0.84), roughness=0.85) | group("ee/main/interior")
+part_e_2 = (box(13.0, 0.35, 3.9) | align("z", "min", 0.3) | move(20, -10, 0)) - (box(2.0, 0.8, 2.4) | align("z", "min", 0.3) | move(16, -10, 0)) | mat("interior_wall", color=(0.91, 0.89, 0.84), roughness=0.85) | group("ee/main/interior")
+
+# Simple stepped stair core in North-West interior corner (ground -> first floor)
+stair_b1 = box(3.0, 2.5, 1.0) | align("z", "min", 0.3) | move(-16.5, 22, 0) | mat("stair", color=(0.66, 0.63, 0.58), roughness=0.9) | group("ee/main/interior")
+stair_b2 = box(3.0, 2.5, 2.0) | align("z", "min", 0.3) | move(-16.5, 19.5, 0) | mat("stair", color=(0.66, 0.63, 0.58), roughness=0.9) | group("ee/main/interior")
+stair_b3 = box(3.0, 2.5, 3.0) | align("z", "min", 0.3) | move(-16.5, 17, 0) | mat("stair", color=(0.66, 0.63, 0.58), roughness=0.9) | group("ee/main/interior")
+stair_b4 = box(3.0, 2.5, 3.9) | align("z", "min", 0.3) | move(-16.5, 14.5, 0) | mat("stair", color=(0.66, 0.63, 0.58), roughness=0.9) | group("ee/main/interior")
+
+# ==============================================================================
+# 3. WEST MAIN ENTRANCE PORTICO & ARCHITECTURAL TRIM
+# ==============================================================================
+portico_step = box(7.5, 14.0, 0.32) | align("z", "min", 0) | move(-30.7, 0, 0) | mat("brick", color=(0.60, 0.30, 0.22), roughness=0.86) | group("ee/main/portico")
+portico_canopy = box(7.0, 12.6, 0.60) | align("z", "min", 4.1) | move(-30.5, 0, 0) | mat("brick", color=(0.60, 0.30, 0.22), roughness=0.82) | group("ee/main/portico")
+portico_fascia = box(7.2, 13.0, 0.45) | align("z", "min", 4.7) | move(-30.5, 0, 0) | mat("trim", color=(0.90, 0.86, 0.78), roughness=0.8) | group("ee/main/portico")
+p_col_1 = box(0.75, 0.75, 3.78) | align("z", "min", 0.32) | move(-33.4, 5.4, 0) | mat("trim", color=(0.90, 0.86, 0.78), roughness=0.8) | group("ee/main/portico")
+p_col_2 = box(0.75, 0.75, 3.78) | align("z", "min", 0.32) | move(-33.4, 2.0, 0) | mat("trim", color=(0.90, 0.86, 0.78), roughness=0.8) | group("ee/main/portico")
+p_col_3 = box(0.75, 0.75, 3.78) | align("z", "min", 0.32) | move(-33.4, -2.0, 0) | mat("trim", color=(0.90, 0.86, 0.78), roughness=0.8) | group("ee/main/portico")
+p_col_4 = box(0.75, 0.75, 3.78) | align("z", "min", 0.32) | move(-33.4, -5.4, 0) | mat("trim", color=(0.90, 0.86, 0.78), roughness=0.8) | group("ee/main/portico")
+# Entrance Name Signboard ("DEPT. OF ELECTRICAL ENGINEERING") above portico
+portico_sign_board = box(0.25, 11.6, 1.8) | align("z", "min", 4.95) | move(-34.12, 0, 0) | mat("sign_navy", color=(0.09, 0.20, 0.33), roughness=0.5) | group("ee/main/signage")
+portico_sign_frame = box(0.18, 12.0, 2.05) | align("z", "min", 4.82) | move(-34.05, 0, 0) | mat("sign_gold", color=(0.85, 0.70, 0.37), roughness=0.45) | group("ee/main/signage")
+
+# Brick corner pilasters & roof parapet walls
+parapet_w = box(0.45, 78.4, 0.85) | align("z", "min", 8.75) | move(-26.95, 0, 0) | mat("brick", color=(0.60, 0.30, 0.22), roughness=0.85) | group("ee/main/roof")
+parapet_e = box(0.45, 78.4, 0.85) | align("z", "min", 8.75) | move(26.95, 0, 0) | mat("brick", color=(0.60, 0.30, 0.22), roughness=0.85) | group("ee/main/roof")
+parapet_n = box(54.4, 0.45, 0.85) | align("z", "min", 8.75) | move(0, 38.95, 0) | mat("brick", color=(0.60, 0.30, 0.22), roughness=0.85) | group("ee/main/roof")
+parapet_s = box(54.4, 0.45, 0.85) | align("z", "min", 8.75) | move(0, -38.95, 0) | mat("brick", color=(0.60, 0.30, 0.22), roughness=0.85) | group("ee/main/roof")
+
+# Horizontal concrete sunshade bands (classic Pakistani engineering block look)
+band_west_g = box(0.75, 78.2, 0.30) | align("z", "min", 3.55) | move(-27.25, 0, 0) | mat("trim", color=(0.76, 0.72, 0.65), roughness=0.82) | group("ee/main/trim")
+band_west_u = box(0.75, 78.2, 0.30) | align("z", "min", 7.60) | move(-27.25, 0, 0) | mat("trim", color=(0.76, 0.72, 0.65), roughness=0.82) | group("ee/main/trim")
+band_north_g = box(54.2, 0.75, 0.30) | align("z", "min", 3.55) | move(0, 39.25, 0) | mat("trim", color=(0.76, 0.72, 0.65), roughness=0.82) | group("ee/main/trim")
+band_south_g = box(54.2, 0.75, 0.30) | align("z", "min", 3.55) | move(0, -39.25, 0) | mat("trim", color=(0.76, 0.72, 0.65), roughness=0.82) | group("ee/main/trim")
+
+# ==============================================================================
+# 4. TWIN CONNECTING CORRIDORS (Main Block <-> Extension Block)
+# ==============================================================================
+# North bridge (Y = +15, spanning X = 27..37)
+br_n_floor_g = box(10.0, 5.2, 0.30) | align("z", "min", 0) | move(32, 15, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/bridges")
+br_n_floor_u = box(10.0, 5.2, 0.30) | align("z", "min", 4.2) | move(32, 15, 0) | mat("slab", color=(0.78, 0.74, 0.67), roughness=0.85) | group("ee/bridges")
+br_n_roof = box(10.0, 5.6, 0.35) | align("z", "min", 8.4) | move(32, 15, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/bridges")
+
+# South bridge (Y = -15, spanning X = 27..37)
+br_s_floor_g = box(10.0, 5.2, 0.30) | align("z", "min", 0) | move(32, -15, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/bridges")
+br_s_floor_u = box(10.0, 5.2, 0.30) | align("z", "min", 4.2) | move(32, -15, 0) | mat("slab", color=(0.78, 0.74, 0.67), roughness=0.85) | group("ee/bridges")
+br_s_roof = box(10.0, 5.6, 0.35) | align("z", "min", 8.4) | move(32, -15, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/bridges")
+
+# ==============================================================================
+# 5. EXTENSION BLOCK — EAST COURTYARD (36m E-W x 46m N-S, X in [37, 73])
+#    Inner courtyard: X in [48, 62], Y in [-12, 12]
+# ==============================================================================
+e_slab_w = box(11, 46, 0.30) | align("z", "min", 0) | move(42.5, 0, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/ext/slabs")
+e_slab_e = box(11, 46, 0.30) | align("z", "min", 0) | move(67.5, 0, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/ext/slabs")
+e_slab_n = box(14, 11, 0.30) | align("z", "min", 0) | move(55, 17.5, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/ext/slabs")
+e_slab_s = box(14, 11, 0.30) | align("z", "min", 0) | move(55, -17.5, 0) | mat("slab", color=(0.74, 0.70, 0.62), roughness=0.88) | group("ee/ext/slabs")
+
+e_body_w = (box(11, 46, 8.1) | align("z", "min", 0.3) | move(42.5, 0, 0)) - (box(9.6, 44.6, 8.2) | align("z", "min", 0.3) | move(42.5, 0, 0)) - (box(2.0, 3.8, 3.0) | align("z", "min", 0.3) | move(37.0, 15, 0)) - (box(2.0, 3.8, 3.0) | align("z", "min", 0.3) | move(37.0, -15, 0)) | mat("plaster", color=(0.87, 0.83, 0.75), roughness=0.82) | group("ee/ext/walls")
+e_body_e = (box(11, 46, 8.1) | align("z", "min", 0.3) | move(67.5, 0, 0)) - (box(9.6, 44.6, 8.2) | align("z", "min", 0.3) | move(67.5, 0, 0)) - (box(2.0, 4.2, 1.8) | align("z", "min", 1.5) | move(73.0, 0, 0)) - (box(2.0, 4.2, 1.8) | align("z", "min", 5.5) | move(73.0, 0, 0)) | mat("plaster", color=(0.87, 0.83, 0.75), roughness=0.82) | group("ee/ext/walls")
+e_body_n = (box(14, 11, 8.1) | align("z", "min", 0.3) | move(55, 17.5, 0)) - (box(14.2, 9.6, 8.2) | align("z", "min", 0.3) | move(55, 17.5, 0)) | mat("plaster", color=(0.87, 0.83, 0.75), roughness=0.82) | group("ee/ext/walls")
+e_body_s = (box(14, 11, 8.1) | align("z", "min", 0.3) | move(55, -17.5, 0)) - (box(14.2, 9.6, 8.2) | align("z", "min", 0.3) | move(55, -17.5, 0)) | mat("plaster", color=(0.87, 0.83, 0.75), roughness=0.82) | group("ee/ext/walls")
+
+e_roof_w = box(11.4, 46.4, 0.35) | align("z", "min", 8.4) | move(42.5, 0, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/ext/roof")
+e_roof_e = box(11.4, 46.4, 0.35) | align("z", "min", 8.4) | move(67.5, 0, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/ext/roof")
+e_roof_n = box(14, 11.4, 0.35) | align("z", "min", 8.4) | move(55, 17.5, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/ext/roof")
+e_roof_s = box(14, 11.4, 0.35) | align("z", "min", 8.4) | move(55, -17.5, 0) | mat("roof", color=(0.56, 0.54, 0.51), roughness=0.92) | group("ee/ext/roof")
+
+# ==============================================================================
+# 6. ROOFTOP SOLAR PANEL ARRAYS (iconic landmark feature on satellite map!)
+# ==============================================================================
+# Main Block West wing solar rows
+solar_mw_1 = box(8.5, 18, 0.16) | align("z", "min", 8.75) | move(-20, 20, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+solar_mw_2 = box(8.5, 18, 0.16) | align("z", "min", 8.75) | move(-20, 0, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+solar_mw_3 = box(8.5, 18, 0.16) | align("z", "min", 8.75) | move(-20, -20, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+# Main Block East wing solar rows
+solar_me_1 = box(8.5, 18, 0.16) | align("z", "min", 8.75) | move(20, 20, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+solar_me_2 = box(8.5, 18, 0.16) | align("z", "min", 8.75) | move(20, 0, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+solar_me_3 = box(8.5, 18, 0.16) | align("z", "min", 8.75) | move(20, -20, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+# Main Block North & South wings solar rows
+solar_mn_1 = box(22, 8.0, 0.16) | align("z", "min", 8.75) | move(0, 32, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+solar_ms_1 = box(22, 8.0, 0.16) | align("z", "min", 8.75) | move(0, -32, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+# Extension Block East & West wing solar rows
+solar_ee_1 = box(7.0, 36, 0.16) | align("z", "min", 8.75) | move(67.5, 0, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+solar_ew_1 = box(7.0, 14, 0.16) | align("z", "min", 8.75) | move(42.5, 12, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")
+solar_ew_2 = box(7.0, 14, 0.16) | align("z", "min", 8.75) | move(42.5, -12, 0) | mat("solar", color=(0.12, 0.17, 0.28), roughness=0.25) | group("ee/solar")

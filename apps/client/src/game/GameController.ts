@@ -77,7 +77,7 @@ export class GameController {
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.scene = new Scene();
 
-    this.camera = new PerspectiveCamera(this.baseFov, window.innerWidth / window.innerHeight, 0.08, 300);
+    this.camera = new PerspectiveCamera(this.baseFov, window.innerWidth / window.innerHeight, 0.08, 3000);
     this.camera.rotation.order = 'YXZ';
     this.scene.add(this.camera);
 

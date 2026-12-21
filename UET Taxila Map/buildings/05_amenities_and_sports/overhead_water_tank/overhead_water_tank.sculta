@@ -1,0 +1,12 @@
+units("meters")
+# Overhead Water Tank — UET Taxila
+
+base_pad = box(14, 14, 0.3) | align("z", "min", -0.3) | move(0.0, 0.0, 0) | mat("m_3", color=(0.74, 0.7, 0.62), roughness=0.84) | group("overhead_water_tank/base")
+col_nw = box(1.4, 1.4, 16.0) | align("z", "min", 0.0) | move(-3.8, 3.8, 0) | mat("m_0", color=(0.82, 0.81, 0.78), roughness=0.84) | group("overhead_water_tank/columns")
+col_ne = box(1.4, 1.4, 16.0) | align("z", "min", 0.0) | move(3.8, 3.8, 0) | mat("m_0", color=(0.82, 0.81, 0.78), roughness=0.84) | group("overhead_water_tank/columns")
+col_sw = box(1.4, 1.4, 16.0) | align("z", "min", 0.0) | move(-3.8, -3.8, 0) | mat("m_0", color=(0.82, 0.81, 0.78), roughness=0.84) | group("overhead_water_tank/columns")
+col_se = box(1.4, 1.4, 16.0) | align("z", "min", 0.0) | move(3.8, -3.8, 0) | mat("m_0", color=(0.82, 0.81, 0.78), roughness=0.84) | group("overhead_water_tank/columns")
+brace_mid = box(9.0, 9.0, 0.8) | align("z", "min", 8.0) | move(0.0, 0.0, 0) | mat("m_2", color=(0.84, 0.8, 0.72), roughness=0.84) | group("overhead_water_tank/columns")
+tank_body = box(10.6, 10.6, 5.2) | align("z", "min", 16.0) | move(0.0, 0.0, 0) | mat("m_1", color=(0.52, 0.51, 0.49), roughness=0.84) | group("overhead_water_tank/tank")
+tank_cap = box(11.2, 11.2, 0.6) | align("z", "min", 21.2) | move(0.0, 0.0, 0) | mat("m_4", color=(0.56, 0.54, 0.51), roughness=0.84) | group("overhead_water_tank/tank")
+signboard___uet_water_tower = box(8.8, 0.25, 1.4) | align("z", "min", 17.5) | move(0.0, -5.45, 0) | mat("m_8", color=(0.12, 0.25, 0.22), roughness=0.84) | group("overhead_water_tank/signage")

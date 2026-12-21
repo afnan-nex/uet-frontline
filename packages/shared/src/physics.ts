@@ -89,7 +89,7 @@ export function stepPlayerPhysics(
   }
 
   const targetSpeed =
-    (input.sprint && input.forward && !input.backward
+    (input.sprint && wishLen > 0.0001
       ? GAME_CONSTANTS.SPRINT_SPEED
       : GAME_CONSTANTS.WALK_SPEED) * speedMultiplier;
 
@@ -132,28 +132,42 @@ export function stepPlayerPhysics(
   let pz = state.position.z;
   let grounded = false;
 
-  // Axis-separated resolution: X -> Z -> Y
+  // Axis-separated resolution: X -> Z -> Y (with smooth step-up for stairs/curbs)
+  const STEP_HEIGHT = 1.1;
+
   px += vx * dt;
   for (const box of colliders) {
     if (overlapsAabb(px, py, pz, radius, height, box)) {
-      if (vx > 0) {
-        px = box.minX - radius - 0.0001;
-      } else if (vx < 0) {
-        px = box.maxX + radius + 0.0001;
+      const stepDelta = box.maxY - py;
+      if (stepDelta > 0 && stepDelta <= STEP_HEIGHT && !colliders.some((o) => overlapsAabb(px, box.maxY + 0.001, pz, radius, height, o))) {
+        py = box.maxY + 0.001;
+        grounded = true;
+      } else {
+        if (vx > 0) {
+          px = box.minX - radius - 0.0001;
+        } else if (vx < 0) {
+          px = box.maxX + radius + 0.0001;
+        }
+        vx = 0;
       }
-      vx = 0;
     }
   }
 
   pz += vz * dt;
   for (const box of colliders) {
     if (overlapsAabb(px, py, pz, radius, height, box)) {
-      if (vz > 0) {
-        pz = box.minZ - radius - 0.0001;
-      } else if (vz < 0) {
-        pz = box.maxZ + radius + 0.0001;
+      const stepDelta = box.maxY - py;
+      if (stepDelta > 0 && stepDelta <= STEP_HEIGHT && !colliders.some((o) => overlapsAabb(px, box.maxY + 0.001, pz, radius, height, o))) {
+        py = box.maxY + 0.001;
+        grounded = true;
+      } else {
+        if (vz > 0) {
+          pz = box.minZ - radius - 0.0001;
+        } else if (vz < 0) {
+          pz = box.maxZ + radius + 0.0001;
+        }
+        vz = 0;
       }
-      vz = 0;
     }
   }
 

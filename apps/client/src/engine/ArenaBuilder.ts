@@ -2,6 +2,7 @@ import {
   BoxGeometry,
   Color,
   DirectionalLight,
+  DoubleSide,
   HemisphereLight,
   Mesh,
   MeshStandardMaterial,
@@ -24,9 +25,25 @@ export async function buildArenaVisuals(scene: Scene, arena: ArenaDefinition): P
   if (arena.id === 'uet_taxila_campus') {
     try {
       const gltf = await new GLTFLoader().loadAsync('/models/uet_campus.glb');
+      // Blockbench divides Free-format coordinates by 16 on glTF export;
+      // scale back up by 16 so 1 Blockbench unit = 1 meter (matches osm_colliders.ts & spawns).
+      gltf.scene.scale.setScalar(16);
+      gltf.scene.updateMatrix();
       gltf.scene.traverse((obj) => {
-        obj.matrixAutoUpdate = false;
-        obj.updateMatrix();
+        if ((obj as Mesh).isMesh) {
+          const mesh = obj as Mesh;
+          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          for (const m of mats) {
+            if (m) {
+              m.side = DoubleSide;
+              m.needsUpdate = true;
+            }
+          }
+        }
+        if (obj !== gltf.scene) {
+          obj.matrixAutoUpdate = false;
+          obj.updateMatrix();
+        }
       });
       scene.add(gltf.scene);
       return;

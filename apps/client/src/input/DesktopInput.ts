@@ -119,6 +119,9 @@ export class DesktopInput {
     });
 
     this.canvas.addEventListener('mousedown', (e) => {
+      if (!this.pointerLocked) {
+        this.requestPointerLock();
+      }
       if (e.button === 0) {
         this.shootHeld = true;
         this.shootPressed = true;
