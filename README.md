@@ -22,8 +22,18 @@ A fast-paced, browser-based **LAN Multiplayer First-Person Shooter (FPS)** set i
 
 ### Install & Host
 ```bash
-git clone https://github.com/afnan-nex/uet-frontline.git
+# Option 1: Fast shallow clone (skips old history)
+git clone --depth 1 https://github.com/afnan-nex/uet-frontline.git
 cd uet-frontline
+npm install
+npm run host
+```
+
+```bash
+# Option 2: Direct ZIP download with curl (fastest, no git required)
+curl -L -o uet-frontline.zip https://github.com/afnan-nex/uet-frontline/archive/refs/heads/main.zip
+tar -xf uet-frontline.zip
+cd uet-frontline-main
 npm install
 npm run host
 ```
