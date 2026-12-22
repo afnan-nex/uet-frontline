@@ -58,6 +58,8 @@ export class GameController {
   };
 
   private activeWeapon: WeaponId = 'assault_rifle';
+  private readonly sniperZoomLevels = [4, 6, 8, 12, 16, 20, 24] as const;
+  private sniperZoomIdx = 0;
   private soloAmmo: Record<WeaponId, { mag: number; reserve: number }> = {
     assault_rifle: {
       mag: WEAPONS.assault_rifle.magazineSize,
@@ -66,6 +68,10 @@ export class GameController {
     pistol: {
       mag: WEAPONS.pistol.magazineSize,
       reserve: WEAPONS.pistol.reserveAmmo,
+    },
+    sniper: {
+      mag: WEAPONS.sniper.magazineSize,
+      reserve: WEAPONS.sniper.reserveAmmo,
     },
   };
   private fireCooldown = 0;
@@ -358,7 +364,8 @@ export class GameController {
 
     if (!this.paused && alive) {
       if (snap.switchSlot !== null) {
-        const nextWeapon: WeaponId = snap.switchSlot === 1 ? 'assault_rifle' : 'pistol';
+        const nextWeapon: WeaponId =
+          snap.switchSlot === 1 ? 'assault_rifle' : snap.switchSlot === 2 ? 'pistol' : 'sniper';
         if (nextWeapon !== this.activeWeapon) {
           this.activeWeapon = nextWeapon;
           this.fireCooldown = 0.15;
@@ -409,9 +416,19 @@ export class GameController {
         });
       }
 
-      const targetFov = snap.adsHeld && !reloading
-        ? this.baseFov * cfg.adsFovMultiplier
-        : this.baseFov;
+      const scoped = this.activeWeapon === 'sniper' && snap.adsHeld && !reloading;
+      if (scoped && snap.wheelDelta !== 0) {
+        this.sniperZoomIdx = Math.max(0, Math.min(this.sniperZoomLevels.length - 1, this.sniperZoomIdx + Math.sign(snap.wheelDelta)));
+      }
+      const zoomLevel = this.sniperZoomLevels[this.sniperZoomIdx];
+      this.viewModel.setScopedHidden(scoped);
+      this.hud.setScopeOverlay(scoped, zoomLevel);
+      this.input.setSensitivityScale(scoped ? 1 / Math.sqrt(zoomLevel * 1.4) : 1.0);
+      const targetFov = scoped
+        ? this.baseFov / zoomLevel
+        : snap.adsHeld && !reloading
+          ? this.baseFov * cfg.adsFovMultiplier
+          : this.baseFov;
       this.camera.fov += (targetFov - this.camera.fov) * Math.min(1, dt * 14);
       this.camera.updateProjectionMatrix();
 
@@ -449,7 +466,8 @@ export class GameController {
 
   private tickSolo(dt: number, snap: ReturnType<DesktopInput['consumeSnapshot']>): void {
     if (snap.switchSlot !== null) {
-      const nextWeapon: WeaponId = snap.switchSlot === 1 ? 'assault_rifle' : 'pistol';
+      const nextWeapon: WeaponId =
+        snap.switchSlot === 1 ? 'assault_rifle' : snap.switchSlot === 2 ? 'pistol' : 'sniper';
       if (nextWeapon !== this.activeWeapon) {
         this.activeWeapon = nextWeapon;
         this.soloReloadTimer = 0;
@@ -524,9 +542,19 @@ export class GameController {
       cfg.moveSpeedMultiplier
     );
 
-    const targetFov = snap.adsHeld && this.soloReloadTimer <= 0
-      ? this.baseFov * cfg.adsFovMultiplier
-      : this.baseFov;
+    const scoped = this.activeWeapon === 'sniper' && snap.adsHeld && this.soloReloadTimer <= 0;
+    if (scoped && snap.wheelDelta !== 0) {
+      this.sniperZoomIdx = Math.max(0, Math.min(this.sniperZoomLevels.length - 1, this.sniperZoomIdx + Math.sign(snap.wheelDelta)));
+    }
+    const zoomLevel = this.sniperZoomLevels[this.sniperZoomIdx];
+    this.viewModel.setScopedHidden(scoped);
+    this.hud.setScopeOverlay(scoped, zoomLevel);
+    this.input.setSensitivityScale(scoped ? 1 / Math.sqrt(zoomLevel * 1.4) : 1.0);
+    const targetFov = scoped
+      ? this.baseFov / zoomLevel
+      : snap.adsHeld && this.soloReloadTimer <= 0
+        ? this.baseFov * cfg.adsFovMultiplier
+        : this.baseFov;
     this.camera.fov += (targetFov - this.camera.fov) * Math.min(1, dt * 14);
     this.camera.updateProjectionMatrix();
   }

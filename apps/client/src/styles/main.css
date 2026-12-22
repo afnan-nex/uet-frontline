@@ -185,6 +185,63 @@ body {
   left: 12.5px;
 }
 
+.sniper-scope {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, transparent 32vmin, rgba(0, 0, 0, 0.96) 33vmin, #000 100%);
+  z-index: 8;
+}
+.sniper-scope.visible {
+  display: flex;
+}
+.scope-ring {
+  position: relative;
+  width: 66vmin;
+  height: 66vmin;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+}
+.scope-line {
+  position: absolute;
+  background: rgba(15, 20, 22, 0.9);
+}
+.scope-h { left: 0; right: 0; top: 50%; height: 1.5px; transform: translateY(-50%); }
+.scope-v { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: translateX(-50%); }
+.scope-tick { position: absolute; background: rgba(15, 20, 22, 0.92); }
+.scope-t1 { width: 14px; height: 1.5px; left: 50%; top: 42%; transform: translateX(-50%); }
+.scope-t2 { width: 14px; height: 1.5px; left: 50%; top: 58%; transform: translateX(-50%); }
+.scope-t3 { width: 1.5px; height: 14px; top: 50%; left: 42%; transform: translateY(-50%); }
+.scope-t4 { width: 1.5px; height: 14px; top: 50%; left: 58%; transform: translateY(-50%); }
+.scope-center-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff3b30;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.scope-zoom-label {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #56d364;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-shadow: 0 1px 4px #000;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
 .hitmarker {
   position: absolute;
   top: 50%;

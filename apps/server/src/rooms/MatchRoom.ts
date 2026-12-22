@@ -89,6 +89,10 @@ export class MatchRoom extends Room<MatchState> {
           mag: WEAPONS.pistol.magazineSize,
           reserve: WEAPONS.pistol.reserveAmmo,
         },
+        sniper: {
+          mag: WEAPONS.sniper.magazineSize,
+          reserve: WEAPONS.sniper.reserveAmmo,
+        },
       },
     });
 
@@ -153,7 +157,7 @@ export class MatchRoom extends Room<MatchState> {
       const player = this.state.players.get(client.sessionId);
       const rt = this.runtime.get(client.sessionId);
       if (!player || !rt || !player.alive) return;
-      if (payload?.weaponId !== 'assault_rifle' && payload?.weaponId !== 'pistol') return;
+      if (payload?.weaponId !== 'assault_rifle' && payload?.weaponId !== 'pistol' && payload?.weaponId !== 'sniper') return;
 
       player.weaponId = payload.weaponId;
       rt.reloadTimerSec = 0;
@@ -211,6 +215,10 @@ export class MatchRoom extends Room<MatchState> {
         rt.ammo.pistol = {
           mag: WEAPONS.pistol.magazineSize,
           reserve: WEAPONS.pistol.reserveAmmo,
+        };
+        rt.ammo.sniper = {
+          mag: WEAPONS.sniper.magazineSize,
+          reserve: WEAPONS.sniper.reserveAmmo,
         };
         player.magAmmo = rt.ammo.assault_rifle.mag;
         player.reserveAmmo = rt.ammo.assault_rifle.reserve;
@@ -424,6 +432,10 @@ export class MatchRoom extends Room<MatchState> {
     rt.ammo.pistol = {
       mag: WEAPONS.pistol.magazineSize,
       reserve: WEAPONS.pistol.reserveAmmo,
+    };
+    rt.ammo.sniper = {
+      mag: WEAPONS.sniper.magazineSize,
+      reserve: WEAPONS.sniper.reserveAmmo,
     };
     player.magAmmo = rt.ammo[player.weaponId].mag;
     player.reserveAmmo = rt.ammo[player.weaponId].reserve;

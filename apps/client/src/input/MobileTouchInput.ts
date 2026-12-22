@@ -140,6 +140,7 @@ export class MobileTouchInput {
       reloadPressed: this.reloadPressed,
       scoreboardHeld: this.scoreboardHeld,
       switchSlot: this.switchSlot,
+      wheelDelta: 0,
       yaw: this.yaw,
       pitch: this.pitch,
     };

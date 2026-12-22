@@ -12,7 +12,8 @@ export interface InputSnapshot {
   adsHeld: boolean;
   reloadPressed: boolean;
   scoreboardHeld: boolean;
-  switchSlot: 1 | 2 | null;
+  switchSlot: 1 | 2 | 3 | null;
+  wheelDelta: number;
   yaw: number;
   pitch: number;
 }
@@ -32,7 +33,9 @@ export class DesktopInput {
   private shootPressed = false;
   private adsHeld = false;
   private reloadPressed = false;
-  private switchSlot: 1 | 2 | null = null;
+  private switchSlot: 1 | 2 | 3 | null = null;
+  private wheelDelta = 0;
+  private sensitivityScale = 1.0;
   private onPauseToggle?: () => void;
 
   constructor(canvas: HTMLCanvasElement, onPauseToggle?: () => void) {
@@ -64,6 +67,10 @@ export class DesktopInput {
     this.sensitivity = sens;
   }
 
+  public setSensitivityScale(scale: number): void {
+    this.sensitivityScale = scale;
+  }
+
   public addRecoil(pitchDelta: number, yawDelta: number): void {
     this.pitch = clamp(this.pitch + pitchDelta, -Math.PI * 0.48, Math.PI * 0.48);
     this.yaw += yawDelta;
@@ -83,6 +90,7 @@ export class DesktopInput {
       reloadPressed: this.reloadPressed,
       scoreboardHeld: this.keys.has('Tab'),
       switchSlot: this.switchSlot,
+      wheelDelta: this.wheelDelta,
       yaw: this.yaw,
       pitch: this.pitch,
     };
@@ -90,6 +98,7 @@ export class DesktopInput {
     this.shootPressed = false;
     this.reloadPressed = false;
     this.switchSlot = null;
+    this.wheelDelta = 0;
     return snap;
   }
 
@@ -100,6 +109,7 @@ export class DesktopInput {
       if (e.code === 'KeyR') this.reloadPressed = true;
       if (e.code === 'Digit1') this.switchSlot = 1;
       if (e.code === 'Digit2') this.switchSlot = 2;
+      if (e.code === 'Digit3') this.switchSlot = 3;
       if (e.code === 'Escape' && !this.pointerLocked) {
         this.onPauseToggle?.();
       }
@@ -146,11 +156,17 @@ export class DesktopInput {
 
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
+    window.addEventListener('wheel', (e) => {
+      if (e.deltaY < 0) this.wheelDelta += 1;
+      else if (e.deltaY > 0) this.wheelDelta -= 1;
+    }, { passive: true });
+
     window.addEventListener('mousemove', (e) => {
+      const effSens = this.sensitivity * this.sensitivityScale;
       if (this.pointerLocked) {
-        this.yaw += e.movementX * this.sensitivity;
+        this.yaw += e.movementX * effSens;
         this.pitch = clamp(
-          this.pitch - e.movementY * this.sensitivity,
+          this.pitch - e.movementY * effSens,
           -Math.PI * 0.48,
           Math.PI * 0.48
         );
@@ -159,9 +175,9 @@ export class DesktopInput {
         const dy = e.clientY - this.lastDragY;
         this.lastDragX = e.clientX;
         this.lastDragY = e.clientY;
-        this.yaw += dx * this.sensitivity;
+        this.yaw += dx * effSens;
         this.pitch = clamp(
-          this.pitch - dy * this.sensitivity,
+          this.pitch - dy * effSens,
           -Math.PI * 0.48,
           Math.PI * 0.48
         );

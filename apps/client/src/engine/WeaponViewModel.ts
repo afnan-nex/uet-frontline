@@ -20,6 +20,7 @@ export class WeaponViewModel {
   private readonly root: Group;
   private readonly arNode: Group;
   private readonly pistolNode: Group;
+  private readonly sniperNode: Group;
   private readonly muzzleFlash: Mesh;
   private readonly scene: Scene;
 
@@ -41,7 +42,9 @@ export class WeaponViewModel {
 
     this.arNode = this.buildAssaultRifle();
     this.pistolNode = this.buildPistol();
+    this.sniperNode = this.buildSniper();
     this.pistolNode.visible = false;
+    this.sniperNode.visible = false;
 
     this.muzzleFlash = new Mesh(
       new SphereGeometry(0.04, 6, 6),
@@ -101,15 +104,48 @@ export class WeaponViewModel {
     return node;
   }
 
+  private buildSniper(): Group {
+    const node = new Group();
+    node.name = 'vm_sniper';
+    this.root.add(node);
+
+    const gunMetal = new MeshStandardMaterial({ color: new Color(0.11, 0.13, 0.15), roughness: 0.45 });
+    const stockMat = new MeshStandardMaterial({ color: new Color(0.24, 0.27, 0.22), roughness: 0.8 });
+    const lensMat = new MeshBasicMaterial({ color: new Color(0.18, 0.55, 0.85) });
+
+    // Stock & receiver
+    this.box(node, stockMat, 0.055, 0.075, 0.48, 0, -0.01, 0.04);
+    this.box(node, gunMetal, 0.045, 0.055, 0.28, 0, 0.02, -0.08);
+    // Long precision barrel + muzzle brake
+    this.box(node, gunMetal, 0.024, 0.024, 0.58, 0, 0.025, -0.46);
+    this.box(node, gunMetal, 0.036, 0.036, 0.06, 0, 0.025, -0.76);
+    // Elevated optical scope tube + mounts + front lens
+    this.box(node, gunMetal, 0.02, 0.03, 0.02, 0, 0.06, -0.03);
+    this.box(node, gunMetal, 0.02, 0.03, 0.02, 0, 0.06, -0.17);
+    this.box(node, gunMetal, 0.038, 0.038, 0.26, 0, 0.085, -0.10);
+    this.box(node, gunMetal, 0.052, 0.052, 0.06, 0, 0.085, -0.24);
+    const lens = new Mesh(new BoxGeometry(0.042, 0.042, 0.008), lensMat);
+    lens.position.set(0, 0.085, -0.272);
+    node.add(lens);
+    // Magazine
+    this.box(node, gunMetal, 0.034, 0.07, 0.055, 0, -0.055, -0.06);
+    return node;
+  }
+
   public setWeapon(weaponId: WeaponId): void {
     this.activeWeapon = weaponId;
     this.arNode.visible = weaponId === 'assault_rifle';
     this.pistolNode.visible = weaponId === 'pistol';
-    this.muzzleFlash.position.z = weaponId === 'assault_rifle' ? -0.5 : -0.16;
+    this.sniperNode.visible = weaponId === 'sniper';
+    this.muzzleFlash.position.z = weaponId === 'sniper' ? -0.78 : weaponId === 'assault_rifle' ? -0.5 : -0.16;
+  }
+
+  public setScopedHidden(hidden: boolean): void {
+    this.root.visible = !hidden;
   }
 
   public triggerShoot(targetPoint: Vec3): void {
-    this.recoilOffset = this.activeWeapon === 'assault_rifle' ? 0.045 : 0.06;
+    this.recoilOffset = this.activeWeapon === 'sniper' ? 0.095 : this.activeWeapon === 'assault_rifle' ? 0.045 : 0.06;
     this.flashTimer = 0.045;
     this.muzzleFlash.visible = true;
 

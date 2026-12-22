@@ -21,6 +21,10 @@ export class HudManager {
   private readonly reserveText: HTMLElement;
   private readonly slot1: HTMLElement;
   private readonly slot2: HTMLElement;
+  private readonly slot3: HTMLElement;
+  private readonly scopeOverlay: HTMLElement;
+  private readonly scopeZoomText: HTMLElement;
+  private readonly crosshairEl: HTMLElement;
   private readonly fpsText: HTMLElement;
   private readonly matchTimerText: HTMLElement;
   private readonly killsText: HTMLElement;
@@ -75,6 +79,18 @@ export class HudManager {
         <div class="crosshair-line crosshair-right"></div>
         <div class="crosshair-dot"></div>
       </div>
+      <div class="sniper-scope" id="sniper-scope">
+        <div class="scope-ring">
+          <div class="scope-line scope-h"></div>
+          <div class="scope-line scope-v"></div>
+          <div class="scope-tick scope-t1"></div>
+          <div class="scope-tick scope-t2"></div>
+          <div class="scope-tick scope-t3"></div>
+          <div class="scope-tick scope-t4"></div>
+          <div class="scope-center-dot"></div>
+          <div class="scope-zoom-label" id="scope-zoom-label">4× | Scroll: Zoom</div>
+        </div>
+      </div>
       <div class="hitmarker" id="hitmarker">
         <div class="hm-bar hm-h"></div>
         <div class="hm-bar hm-v"></div>
@@ -103,6 +119,7 @@ export class HudManager {
         <div class="weapon-slots">
           <div class="weapon-slot active" id="slot-1">[1] AK-47 Taxila</div>
           <div class="weapon-slot" id="slot-2">[2] P92 Tactical</div>
+          <div class="weapon-slot" id="slot-3">[3] M24 Sniper</div>
         </div>
       </div>
 
@@ -233,6 +250,10 @@ export class HudManager {
     this.reserveText = root.querySelector('#hud-reserve')!;
     this.slot1 = root.querySelector('#slot-1')!;
     this.slot2 = root.querySelector('#slot-2')!;
+    this.slot3 = root.querySelector('#slot-3')!;
+    this.scopeOverlay = root.querySelector('#sniper-scope')!;
+    this.scopeZoomText = root.querySelector('#scope-zoom-label')!;
+    this.crosshairEl = root.querySelector('#crosshair')!;
     this.fpsText = root.querySelector('#hud-fps')!;
     this.matchTimerText = root.querySelector('#hud-timer')!;
     this.killsText = root.querySelector('#hud-kills')!;
@@ -395,6 +416,7 @@ export class HudManager {
     this.reserveText.textContent = `/ ${reserve}`;
     this.slot1.classList.toggle('active', weaponId === 'assault_rifle');
     this.slot2.classList.toggle('active', weaponId === 'pistol');
+    this.slot3.classList.toggle('active', weaponId === 'sniper');
     this.reloadBanner.classList.toggle('visible', reloading && alive);
     this.respawnBanner.classList.toggle('visible', !alive);
     this.killsText.textContent = `Kills: ${kills}`;
@@ -425,6 +447,14 @@ export class HudManager {
       this.killFeed.lastElementChild?.remove();
     }
     setTimeout(() => item.remove(), 5000);
+  }
+
+  public setScopeOverlay(visible: boolean, zoomLevel: number): void {
+    this.scopeOverlay.classList.toggle('visible', visible);
+    this.crosshairEl.style.visibility = visible ? 'hidden' : 'visible';
+    if (visible) {
+      this.scopeZoomText.textContent = `${zoomLevel}×  |  Scroll to Zoom`;
+    }
   }
 
   public showHitmarker(headshot: boolean): void {

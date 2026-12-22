@@ -39,6 +39,25 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
     recoilYawRad: 0.004,
     moveSpeedMultiplier: 1.06,
   },
+  sniper: {
+    id: 'sniper',
+    name: 'M24 Taxila',
+    slot: 3,
+    automatic: false,
+    damage: 95,
+    headshotMultiplier: 2.5,
+    fireRateRpm: 52,
+    magazineSize: 5,
+    reserveAmmo: 40,
+    reloadTimeSec: 2.2,
+    range: 1200,
+    hipSpreadRad: 0.035,
+    adsSpreadRad: 0.0002,
+    adsFovMultiplier: 0.25,
+    recoilPitchRad: 0.045,
+    recoilYawRad: 0.005,
+    moveSpeedMultiplier: 0.92,
+  },
 };
 
-export const WEAPON_LIST: WeaponConfig[] = [WEAPONS.assault_rifle, WEAPONS.pistol];
+export const WEAPON_LIST: WeaponConfig[] = [WEAPONS.assault_rifle, WEAPONS.pistol, WEAPONS.sniper];

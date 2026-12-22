@@ -22,7 +22,7 @@ A fast-paced, browser-based **LAN Multiplayer First-Person Shooter (FPS)** set i
 
 ### Install & Host
 ```bash
-git clone https://github.com/USERNAME/uet-frontline.git
+git clone https://github.com/afnan-nex/uet-frontline.git
 cd uet-frontline
 npm install
 npm run host

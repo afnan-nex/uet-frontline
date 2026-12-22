@@ -4,12 +4,12 @@ export interface Vec3 {
   z: number;
 }
 
-export type WeaponId = 'assault_rifle' | 'pistol';
+export type WeaponId = 'assault_rifle' | 'pistol' | 'sniper';
 
 export interface WeaponConfig {
   id: WeaponId;
   name: string;
-  slot: 1 | 2;
+  slot: 1 | 2 | 3;
   automatic: boolean;
   damage: number;
   headshotMultiplier: number;
