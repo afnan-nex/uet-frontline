@@ -356,15 +356,14 @@ def build_ground_mesh(poly: list[tuple[float, float]], tris: list[tuple[int, int
 
     faces: dict[str, dict] = {}
 
-    # Top faces (normal +Y) with exact 1:1 satellite guide UV mapping.
-    # Blockbench mesh UV coordinates are in texture pixels (0..uv_width, 0..uv_height).
+    # Top faces (normal +Y) tiled with clean green campus grass texture.
     for idx, (a, b, c) in enumerate(tris):
         va, vb, vc = top_keys[a], top_keys[b], top_keys[c]
         faces[f"top_{idx}"] = {
             "uv": {
-                va: [r(poly[a][0]), r(poly[a][1])],
-                vb: [r(poly[b][0]), r(poly[b][1])],
-                vc: [r(poly[c][0]), r(poly[c][1])],
+                va: [r((poly[a][0] % 128) / 4.0), r((poly[a][1] % 128) / 4.0)],
+                vb: [r((poly[b][0] % 128) / 4.0), r((poly[b][1] % 128) / 4.0)],
+                vc: [r((poly[c][0] % 128) / 4.0), r((poly[c][1] % 128) / 4.0)],
             },
             "vertices": [va, vb, vc],
             "texture": TEX_SATELLITE,
@@ -805,7 +804,7 @@ def main() -> None:
     ]
 
     textures = [
-        texture_entry("uet_satellite_guide.png", sat_w, sat_h, sat_png, TEX_SATELLITE, particle=True),
+        texture_entry("campus_ground_grass.png", 32, 32, grass_tex(32), TEX_SATELLITE, particle=True),
         texture_entry("taxila_earth.png", 32, 32, earth_tex(32), TEX_EARTH),
         texture_entry("boundary_curb.png", 16, 16, curb_tex(16), TEX_CURB),
         texture_entry("road_asphalt.png", 32, 32, asphalt_tex(32), TEX_ASPHALT),
@@ -826,7 +825,7 @@ def main() -> None:
         "variable_placeholder_buttons": [],
         "timeline_setups": [],
         "unhandled_root_fields": {},
-        "resolution": {"width": sat_w, "height": sat_h},
+        "resolution": {"width": 32, "height": 32},
         "elements": elements,
         "outliner": outliner,
         "textures": textures,
